@@ -7,440 +7,634 @@
 <title>Chanakya Academy – Ranjita, East Champaran | Nursery to Class 8</title>
 <link rel="icon" href="https://i.postimg.cc/bNgNqbC2/Screenshot-2024-07-06-12-09-05-80-removebg-preview.png">
 
-<!-- Google Fonts -->
+<!-- Google Fonts: Prestigious Academic Serif + Friendly Sans + Handwritten Chalk -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600;1,9..144,700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
 
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
 :root {
-  --navy: #0B132B; --navy-2: #162244; --navy-3: #1E2F5D;
-  --saffron: #FF8A00; --gold: #FFB703; --gold-light: #FFF3D1;
-  --royal-blue: #2563EB; --sky: #0EA5E9; --emerald: #10B981;
-  --rose: #F43F5E; --violet: #7C3AED;
-  --bg-cream: #FDFBF7; --bg-warm: #F5F0E6; --card-bg: #FFFFFF;
-  --text-main: #0F172A; --text-muted: #475569; --text-soft: #64748B;
-  --border-light: rgba(15, 23, 42, 0.08);
-  --shadow-sm: 0 4px 20px -2px rgba(11, 19, 43, 0.06);
-  --shadow-md: 0 16px 40px -8px rgba(11, 19, 43, 0.1);
-  --shadow-lg: 0 24px 60px -12px rgba(11, 19, 43, 0.16);
-  --radius-sm: 14px; --radius-md: 22px; --radius-lg: 32px;
+  /* Academic Heritage & Chalkboard Palette */
+  --forest: #0F3D3E;
+  --forest-dark: #0A292A;
+  --forest-light: #19585A;
+  --chalkboard: #163532;
+  --wood-frame: #8B5A2B;
+  --marigold: #E07A00;
+  --gold: #F5B041;
+  --gold-soft: #FEF3DC;
+  --terracotta: #C84B31;
+  --sky-ink: #1D5D9B;
+  --paper: #FAF7F0;
+  --paper-warm: #F1EBD9;
+  --card: #FFFFFF;
+  --ink: #1B2424;
+  --ink-muted: #4A5A5A;
+  --ink-soft: #6D7D7D;
+  --border: rgba(15, 61, 62, 0.12);
+  --shadow-sm: 0 6px 20px rgba(15, 61, 62, 0.06);
+  --shadow-md: 0 16px 38px rgba(15, 61, 62, 0.10);
+  --shadow-lg: 0 24px 56px rgba(10, 41, 42, 0.16);
   --live-ticker-offset: 0px;
 }
+
 body.has-live-result { --live-ticker-offset: 40px; }
-html { scroll-behavior: smooth; scroll-padding-top: 120px; }
-body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-cream); color: var(--text-main); overflow-x: hidden; line-height: 1.6; }
-h1, h2, h3, h4, .font-heading { font-family: 'Outfit', sans-serif; }
-.font-serif-italic { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 130px; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  line-height: 1.65;
+  /* Subtle academic notebook paper dot-grid */
+  background-image: radial-gradient(rgba(15, 61, 62, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+h1, h2, h3, h4, .font-serif { font-family: 'Playfair Display', serif; }
+.font-chalk { font-family: 'Caveat', cursive; }
 a { text-decoration: none; color: inherit; }
-.bg-grid-pattern {
-  background-image: radial-gradient(rgba(11, 19, 43, 0.07) 1px, transparent 1px), radial-gradient(rgba(255, 138, 0, 0.06) 1px, transparent 1px);
-  background-size: 32px 32px; background-position: 0 0, 16px 16px;
-}
-@keyframes drawStroke { to { stroke-dashoffset: 0; } }
-@keyframes spinSlow { to { transform: rotate(360deg); } }
+
 @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes blinkDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.8); } }
+@keyframes blinkDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.75); } }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes progressFill { from { width: 0%; } to { width: 100%; } }
 
-/* 1. TOP MARQUEE & LIVE RESULT TICKER */
-.top-ticker {
+/* 1. TOP SCHOOL NOTICE RIBBON */
+.top-notice-bar {
   position: fixed; top: 0; left: 0; right: 0; height: 36px;
-  background: var(--navy); color: rgba(255, 255, 255, 0.88);
+  background: var(--forest-dark); color: #F5EFE6;
   z-index: 9003; overflow: hidden; display: flex; align-items: center;
-  border-bottom: 1px solid rgba(255, 183, 3, 0.2);
+  border-bottom: 2px solid var(--gold);
 }
-.ticker-track { display: flex; white-space: nowrap; animation: tickerScroll 32s linear infinite; }
+.ticker-track { display: flex; white-space: nowrap; animation: tickerScroll 34s linear infinite; }
 .ticker-track:hover { animation-play-state: paused; }
-.ticker-item { display: inline-flex; align-items: center; gap: 12px; padding: 0 28px; font-size: 12.5px; font-weight: 500; }
-.ticker-badge { background: linear-gradient(90deg, var(--saffron), var(--gold)); color: var(--navy); font-weight: 800; font-size: 10.5px; padding: 2px 8px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.5px; }
-.ticker-dot { color: var(--gold); font-size: 14px; }
+.ticker-item { display: inline-flex; align-items: center; gap: 12px; padding: 0 28px; font-size: 13px; font-weight: 600; }
+.ticker-tag {
+  background: var(--gold); color: var(--forest-dark); font-weight: 800;
+  font-size: 10.5px; padding: 2px 9px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.6px;
+}
+.ticker-sep { color: var(--gold); }
 
-/* 🔴 DYNAMIC LIVE RESULT TICKER (STATIC LEFT & RIGHT, SCROLLING MIDDLE AT 32s) */
+/* 2. DYNAMIC LIVE RESULT TICKER (FIREBASE CONTROLLED) */
 #live-result-ticker {
   display: none; position: fixed; top: 36px; left: 0; right: 0; height: 40px;
-  background: linear-gradient(90deg, #DC2626 0%, #B91C1C 50%, #991B1B 100%);
+  background: linear-gradient(90deg, #B91C1C 0%, #991B1B 50%, #7F1D1D 100%);
   color: #ffffff; z-index: 9002; overflow: hidden;
-  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.4); border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 16px rgba(185, 28, 28, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
 }
 #live-result-ticker.active { display: flex; }
 #live-result-ticker-link { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 100%; color: #fff; }
 .live-static-left {
-  flex-shrink: 0; height: 100%; display: flex; align-items: center; padding: 0 10px 0 14px;
-  background: #B91C1C; z-index: 2; box-shadow: 6px 0 14px rgba(0, 0, 0, 0.22);
+  flex-shrink: 0; height: 100%; display: flex; align-items: center; padding: 0 12px 0 14px;
+  background: #991B1B; z-index: 2; box-shadow: 6px 0 14px rgba(0, 0, 0, 0.25);
 }
 .live-pulse-pill {
-  display: inline-flex; align-items: center; gap: 6px; background: #ffffff; color: #DC2626;
-  font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 11px; padding: 4px 11px;
-  border-radius: 99px; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #B91C1C;
+  font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 99px;
+  text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;
 }
 .live-pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #DC2626; animation: blinkDot 1s infinite; }
 .live-ticker-viewport { flex: 1; overflow: hidden; height: 100%; display: flex; align-items: center; }
 .live-ticker-track { display: flex; white-space: nowrap; animation: tickerScroll 32s linear infinite; }
 #live-result-ticker:hover .live-ticker-track { animation-play-state: paused; }
-.live-ticker-item { display: inline-flex; align-items: center; gap: 14px; padding: 0 28px; font-family: 'Outfit', sans-serif; font-size: 13.5px; font-weight: 700; }
+.live-ticker-item { display: inline-flex; align-items: center; gap: 14px; padding: 0 28px; font-size: 13.5px; font-weight: 700; }
 .live-static-right {
   flex-shrink: 0; height: 100%; display: flex; align-items: center; padding: 0 14px 0 10px;
-  background: #991B1B; z-index: 2; box-shadow: -6px 0 14px rgba(0, 0, 0, 0.22);
+  background: #7F1D1D; z-index: 2; box-shadow: -6px 0 14px rgba(0, 0, 0, 0.25);
 }
 .live-ticker-cta {
-  background: var(--gold); color: var(--navy); font-family: 'Outfit', sans-serif;
-  font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 99px; white-space: nowrap;
+  background: var(--gold); color: var(--forest-dark); font-size: 11.5px; font-weight: 800;
+  padding: 4px 12px; border-radius: 99px; white-space: nowrap;
 }
 
-/* 2. NAVBAR (FULL ON DESKTOP, COMPACT HAMBURGER ONLY ON MOBILE) */
-.navbar-wrap {
+/* 3. INSTITUTIONAL SCHOOL HEADER / NAVBAR */
+.school-header {
   position: fixed; top: calc(36px + var(--live-ticker-offset)); left: 0; right: 0;
-  z-index: 9000; padding: 14px 24px; transition: all 0.35s ease;
+  z-index: 9000; background: rgba(250, 247, 240, 0.96);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
 }
-.navbar-wrap.scrolled { padding: 8px 16px; }
-.navbar-inner {
-  max-width: 1200px; margin: 0 auto; background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 999px;
-  padding: 8px 12px 8px 16px; display: flex; align-items: center; justify-content: space-between;
-  box-shadow: 0 10px 30px -10px rgba(11, 19, 43, 0.08); transition: all 0.35s ease;
+.school-header.scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 10px 30px rgba(15, 61, 62, 0.09);
 }
-.navbar-wrap.scrolled .navbar-inner {
-  max-width: 980px; background: rgba(11, 19, 43, 0.94);
-  border-color: rgba(255, 255, 255, 0.12); box-shadow: 0 20px 40px -12px rgba(11, 19, 43, 0.35);
+.header-inner {
+  max-width: 1220px; margin: 0 auto; padding: 10px 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-.brand-link { display: flex; align-items: center; gap: 12px; }
-.brand-logo-wrap {
-  width: 44px; height: 44px; border-radius: 50%; background: #fff; padding: 4px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+.crest-brand { display: flex; align-items: center; gap: 12px; }
+.crest-logo {
+  width: 50px; height: 50px; border-radius: 12px; background: #fff; padding: 4px;
+  border: 2px solid var(--gold); box-shadow: 0 4px 12px rgba(15, 61, 62, 0.1);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
-.brand-name { font-family: 'Outfit', sans-serif; font-size: 17px; font-weight: 800; color: var(--navy); line-height: 1.1; }
-.brand-loc { font-size: 11px; color: var(--text-soft); font-weight: 500; }
-.navbar-wrap.scrolled .brand-name { color: #ffffff; }
-.navbar-wrap.scrolled .brand-loc { color: rgba(255,255,255,0.65); }
-.nav-links { display: flex; align-items: center; gap: 4px; }
-.nav-links a.nav-item { font-size: 14px; font-weight: 600; color: var(--text-muted); padding: 8px 14px; border-radius: 99px; transition: 0.25s; }
-.nav-links a.nav-item:hover { color: var(--navy); background: rgba(15, 23, 42, 0.06); }
-.navbar-wrap.scrolled .nav-links a.nav-item { color: rgba(255, 255, 255, 0.8); }
-.navbar-wrap.scrolled .nav-links a.nav-item:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
-.nav-cta {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: linear-gradient(135deg, var(--saffron), #FF5E00); color: #fff !important;
-  font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 14px;
-  padding: 10px 20px; border-radius: 99px; box-shadow: 0 6px 20px rgba(255, 138, 0, 0.35);
+.crest-logo img { width: 100%; height: 100%; object-fit: contain; }
+.crest-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 800; color: var(--forest); line-height: 1.1; }
+.crest-sub { font-size: 11.5px; font-weight: 700; color: var(--marigold); letter-spacing: 0.3px; }
+
+.school-nav { display: flex; align-items: center; gap: 4px; }
+.school-nav a.nav-link {
+  font-size: 14.5px; font-weight: 700; color: var(--ink-muted);
+  padding: 8px 13px; border-radius: 8px; transition: 0.2s;
 }
-.admin-nav-btn {
-  width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(255, 138, 0, 0.35);
-  background: rgba(255, 183, 3, 0.14); color: var(--navy); display: inline-flex;
-  align-items: center; justify-content: center; cursor: pointer; margin-left: 4px; transition: 0.25s; flex-shrink: 0;
+.school-nav a.nav-link:hover { color: var(--forest); background: var(--paper-warm); }
+.nav-result-link { color: var(--terracotta) !important; }
+.nav-enroll-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--forest); color: #fff !important;
+  font-size: 14px; font-weight: 800; padding: 10px 20px; border-radius: 10px;
+  border-bottom: 3px solid var(--forest-dark); transition: 0.2s; margin-left: 6px;
 }
-.admin-nav-btn:hover { background: var(--gold); color: var(--navy); transform: scale(1.08); }
-.navbar-wrap.scrolled .admin-nav-btn { background: rgba(255, 255, 255, 0.12); color: var(--gold); }
+.nav-enroll-btn:hover { background: var(--forest-light); transform: translateY(-1px); }
+
+.admin-shield-btn {
+  width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid var(--border);
+  background: var(--gold-soft); color: var(--forest); display: inline-flex;
+  align-items: center; justify-content: center; cursor: pointer; margin-left: 6px; transition: 0.2s;
+}
+.admin-shield-btn:hover { background: var(--gold); color: var(--forest-dark); }
+
 .menu-toggle {
-  display: none; width: 42px; height: 42px; border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.18); background: var(--navy); color: #fff;
-  align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 18px rgba(11,19,43,0.25);
+  display: none; width: 42px; height: 42px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: var(--forest); color: #fff;
+  align-items: center; justify-content: center; cursor: pointer;
 }
 
 /* Mobile Drawer */
 .mobile-drawer {
-  position: fixed; top: calc(92px + var(--live-ticker-offset)); right: 16px; left: 16px;
-  background: var(--navy); color: #fff; border-radius: 24px; padding: 20px; z-index: 8999;
-  box-shadow: 0 25px 50px rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.12);
-  transform: translateY(-20px) scale(0.95); opacity: 0; pointer-events: none; transition: all 0.3s ease;
+  position: fixed; top: calc(108px + var(--live-ticker-offset)); right: 14px; left: 14px;
+  background: var(--forest-dark); color: #fff; border-radius: 18px; padding: 18px; z-index: 8999;
+  box-shadow: 0 24px 50px rgba(0,0,0,0.35); border: 2px solid var(--gold);
+  transform: translateY(-16px); opacity: 0; pointer-events: none; transition: 0.25s ease;
 }
-.mobile-drawer.open { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+.mobile-drawer.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
 .mobile-drawer a {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 13px 16px; font-size: 16px; font-weight: 600; border-radius: 14px; color: rgba(255,255,255,0.88);
+  padding: 12px 14px; font-size: 15.5px; font-weight: 700; border-radius: 10px; color: rgba(255,255,255,0.92);
 }
-.mobile-drawer a:hover { background: rgba(255,255,255,0.08); }
+.mobile-drawer a:hover { background: rgba(255,255,255,0.1); }
 
-/* 📱 MOBILE: HIDE BIG NAVBAR BAR, SHOW ONLY FLOATING HAMBURGER & ADMIN ICON */
-@media (max-width: 880px) {
-  .navbar-wrap { padding: 8px 14px; pointer-events: none; }
-  .navbar-inner, .navbar-wrap.scrolled .navbar-inner {
-    background: transparent !important; border: none !important;
-    box-shadow: none !important; backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important; padding: 0; justify-content: flex-end;
-  }
-  .brand-link, .nav-links a.nav-item, .nav-links .nav-cta { display: none !important; }
-  .nav-links { pointer-events: auto; gap: 8px; }
-  .admin-nav-btn { background: var(--navy) !important; color: var(--gold) !important; border: 1px solid rgba(255,183,3,0.4) !important; box-shadow: 0 6px 18px rgba(11,19,43,0.25); }
+@media (max-width: 920px) {
+  .school-nav a.nav-link, .school-nav .nav-enroll-btn { display: none; }
   .menu-toggle { display: inline-flex; }
+  .crest-title { font-size: 17px; }
+  .crest-logo { width: 42px; height: 42px; }
 }
 
-/* 3. SCHOOL CAMPUS IMAGE BANNER RIGHT BELOW NAVBAR */
-.school-photo-banner-sec {
-  padding: calc(112px + var(--live-ticker-offset)) 24px 0;
-  max-width: 1200px; margin: 0 auto;
+/* 4. HERO SECTION WITH SERIALIZED AUTO-SLIDING APP CAROUSEL */
+.hero-sec {
+  padding: calc(130px + var(--live-ticker-offset)) 22px 72px;
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, rgba(241, 235, 217, 0.72) 0%, rgba(250, 247, 240, 0) 100%);
 }
-@media (max-width: 880px) {
-  .school-photo-banner-sec { padding-top: calc(56px + var(--live-ticker-offset)); }
+.hero-wrap {
+  max-width: 1220px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 46px; align-items: center;
 }
-.school-photo-frame {
-  position: relative; width: 100%; border-radius: 28px; overflow: hidden;
-  box-shadow: var(--shadow-lg); border: 4px solid #ffffff; background: var(--navy);
+.hero-chalk-note {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Caveat', cursive; font-size: 24px; font-weight: 700; color: var(--terracotta);
+  margin-bottom: 6px;
 }
-.school-photo-frame img {
-  width: 100%; max-height: 480px; object-fit: cover; display: block;
+.hero-badge-strip {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fff; border: 1.5px solid rgba(224, 122, 0, 0.35);
+  padding: 6px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 800;
+  color: var(--forest); margin-bottom: 18px; box-shadow: var(--shadow-sm);
 }
-.school-photo-caption {
-  position: absolute; bottom: 16px; left: 16px; right: 16px;
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-  background: rgba(11, 19, 43, 0.82); backdrop-filter: blur(12px);
-  padding: 12px 20px; border-radius: 18px; color: #fff; border: 1px solid rgba(255,255,255,0.15);
+.hero-heading {
+  font-size: clamp(34px, 4.5vw, 56px); font-weight: 800; line-height: 1.12;
+  color: var(--forest-dark); margin-bottom: 18px; letter-spacing: -0.02em;
+}
+.hero-heading em {
+  color: var(--marigold); font-style: italic;
+  text-decoration: underline; text-decoration-color: rgba(245, 176, 65, 0.45); text-underline-offset: 6px;
+}
+.hero-lead {
+  font-size: 16.5px; color: var(--ink-muted); max-width: 540px; margin-bottom: 28px;
+}
+.hero-cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
+.btn-forest {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: var(--forest); color: #fff; font-weight: 800; font-size: 15.5px;
+  padding: 15px 28px; border-radius: 12px; border-bottom: 4px solid var(--forest-dark);
+  box-shadow: 0 12px 24px rgba(15, 61, 62, 0.22); transition: 0.25s;
+}
+.btn-forest:hover { background: var(--forest-light); transform: translateY(-2px); }
+.btn-gold-outline {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: #fff; color: var(--forest); font-weight: 800; font-size: 15.5px;
+  padding: 14px 24px; border-radius: 12px; border: 2px solid var(--gold);
+  box-shadow: var(--shadow-sm); transition: 0.25s;
+}
+.btn-gold-outline:hover { background: var(--gold-soft); transform: translateY(-2px); }
+
+.hero-trust-strip {
+  display: flex; flex-wrap: wrap; gap: 18px; padding-top: 18px;
+  border-top: 1.5px dashed rgba(15, 61, 62, 0.2); font-size: 13.5px; font-weight: 700; color: var(--forest);
+}
+.hero-trust-item { display: inline-flex; align-items: center; gap: 7px; }
+
+/* 🎠 CREATIVE AUTO-SLIDING CAROUSEL CARD (4 SERIALIZED IMAGES -> APK DOWNLOAD) */
+.slider-showcase {
+  position: relative; background: #fff; border-radius: 24px; padding: 14px;
+  border: 2px solid rgba(15, 61, 62, 0.12); box-shadow: var(--shadow-lg);
+}
+.slider-top-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 4px 8px 12px;
+}
+.slider-live-tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 800; color: var(--forest); text-transform: uppercase; letter-spacing: 0.6px;
+}
+.slider-dot-pulse { width: 8px; height: 8px; border-radius: 50%; background: #16A34A; animation: blinkDot 1.4s infinite; }
+.slider-counter {
+  font-family: 'Playfair Display', serif; font-weight: 700; font-size: 13px;
+  color: var(--marigold); background: var(--gold-soft); padding: 3px 10px; border-radius: 99px;
 }
 
-/* 4. HERO SECTION */
-.hero {
-  position: relative; padding: 54px 24px 90px; overflow: hidden;
-  background: radial-gradient(circle at 85% 20%, rgba(255, 183, 3, 0.14) 0%, transparent 45%),
-              radial-gradient(circle at 10% 80%, rgba(37, 99, 235, 0.08) 0%, transparent 50%);
+.carousel-viewport {
+  position: relative; width: 100%; overflow: hidden; border-radius: 16px;
+  background: linear-gradient(135deg, #0F3D3E 0%, #19585A 100%);
+  aspect-ratio: 16 / 10;
 }
-.hero-container {
-  max-width: 1200px; margin: 0 auto; display: grid;
-  grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; position: relative; z-index: 2;
+.carousel-track {
+  display: flex; width: 100%; height: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.hero-pill-badge {
-  display: inline-flex; align-items: center; gap: 10px; background: #fff;
-  border: 1px solid rgba(255, 138, 0, 0.3); padding: 6px 16px 6px 8px;
-  border-radius: 99px; box-shadow: 0 4px 15px rgba(255, 138, 0, 0.1); margin-bottom: 22px;
+.carousel-slide {
+  min-width: 100%; height: 100%; position: relative; display: block;
+  overflow: hidden; cursor: pointer;
 }
-.hero-pill-icon {
-  background: linear-gradient(135deg, var(--saffron), var(--gold)); color: var(--navy);
-  width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px;
+.carousel-slide img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+  background: #0F2B2C; transition: transform 0.45s ease;
 }
-.hero-pill-text { font-size: 13px; font-weight: 700; color: var(--navy); }
-.hero-title { font-size: clamp(38px, 5.2vw, 64px); font-weight: 800; line-height: 1.06; letter-spacing: -0.03em; color: var(--navy); margin-bottom: 20px; }
-.hero-highlight { position: relative; display: inline-block; color: var(--royal-blue); }
-.hero-highlight-svg { position: absolute; bottom: -6px; left: 0; width: 100%; height: 14px; pointer-events: none; }
-.hero-highlight-svg path { stroke-dasharray: 300; stroke-dashoffset: 300; animation: drawStroke 1.4s ease-out 0.3s forwards; }
-.hero-desc { font-size: 17px; color: var(--text-muted); max-width: 540px; margin-bottom: 30px; line-height: 1.7; }
-.hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 34px; }
-.btn-primary {
-  display: inline-flex; align-items: center; gap: 10px; background: var(--navy); color: #fff;
-  font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 700; padding: 16px 30px;
-  border-radius: 99px; box-shadow: 0 14px 30px -6px rgba(11, 19, 43, 0.35); transition: 0.3s;
+.carousel-slide:hover img { transform: scale(1.02); }
+.slide-apk-ribbon {
+  position: absolute; bottom: 12px; left: 12px; right: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: rgba(10, 41, 42, 0.88); backdrop-filter: blur(8px);
+  color: #fff; padding: 9px 14px; border-radius: 12px;
+  border: 1px solid rgba(245, 176, 65, 0.45);
 }
-.btn-primary:hover { background: var(--royal-blue); transform: translateY(-3px); }
-.btn-secondary {
-  display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--navy);
-  border: 1.5px solid rgba(11, 19, 43, 0.12); font-family: 'Outfit', sans-serif;
-  font-size: 16px; font-weight: 700; padding: 15px 26px; border-radius: 99px; transition: 0.25s;
+.slide-apk-text { font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+.slide-apk-btn {
+  background: var(--gold); color: var(--forest-dark); font-size: 11.5px; font-weight: 800;
+  padding: 5px 12px; border-radius: 99px; white-space: nowrap;
 }
-.btn-secondary:hover { border-color: var(--navy); transform: translateY(-2px); background: var(--bg-warm); }
-.hero-trust-row { display: flex; align-items: center; gap: 18px; padding-top: 20px; border-top: 1px dashed rgba(15, 23, 42, 0.14); flex-wrap: wrap; }
-.trust-avatars { display: flex; align-items: center; }
-.trust-avatar {
-  width: 38px; height: 38px; border-radius: 50%; border: 2.5px solid #fff; margin-left: -10px;
-  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #fff;
+
+.carousel-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+  width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.4);
+  background: rgba(10, 41, 42, 0.72); color: #fff; font-size: 18px;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s;
 }
-.trust-avatar:first-child { margin-left: 0; }
-.trust-meta { font-size: 13px; color: var(--text-muted); }
-.hero-card-visual {
-  background: #fff; padding: 14px; border-radius: 28px; box-shadow: var(--shadow-lg);
-  border: 1px solid var(--border-light); position: relative;
+.carousel-arrow:hover { background: var(--gold); color: var(--forest-dark); border-color: var(--gold); }
+.carousel-prev { left: 10px; }
+.carousel-next { right: 10px; }
+
+.carousel-footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 6px 2px;
 }
-.hero-card-visual img { width: 100%; height: 340px; object-fit: cover; border-radius: 20px; display: block; }
+.carousel-dots { display: flex; align-items: center; gap: 8px; }
+.c-dot {
+  width: 10px; height: 10px; border-radius: 99px; border: none;
+  background: rgba(15, 61, 62, 0.2); cursor: pointer; transition: 0.3s;
+}
+.c-dot.active { width: 28px; background: var(--forest); }
+.carousel-progress-wrap {
+  flex: 1; max-width: 150px; height: 5px; background: var(--paper-warm);
+  border-radius: 99px; overflow: hidden;
+}
+.carousel-progress-bar { height: 100%; width: 0%; background: var(--marigold); border-radius: 99px; }
+
 @media (max-width: 960px) {
-  .hero-container { grid-template-columns: 1fr; text-align: center; }
-  .hero-desc { margin-left: auto; margin-right: auto; }
-  .hero-actions, .hero-trust-row { justify-content: center; }
+  .hero-wrap { grid-template-columns: 1fr; gap: 36px; }
+  .hero-sec { padding-top: calc(114px + var(--live-ticker-offset)); }
 }
 
-/* 5. STATS RIBBON */
-.stats-section { position: relative; z-index: 3; margin-top: -20px; padding: 0 24px; }
-.stats-container {
-  max-width: 1160px; margin: 0 auto; background: var(--navy); border-radius: var(--radius-lg);
-  padding: 36px 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
-  box-shadow: var(--shadow-lg); border: 1px solid rgba(255, 255, 255, 0.1);
+/* 5. SCHOOL ACHIEVEMENT RIBBON */
+.merit-strip { padding: 0 22px; margin-top: 10px; }
+.merit-box {
+  max-width: 1220px; margin: 0 auto; background: var(--forest);
+  border-radius: 20px; padding: 28px 24px; color: #fff;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  border: 2px solid var(--gold); box-shadow: var(--shadow-md);
 }
-.stat-box { display: flex; align-items: center; gap: 16px; padding: 12px; border-right: 1px solid rgba(255, 255, 255, 0.1); }
-.stat-box:last-child { border-right: none; }
-.stat-svg-wrap {
-  width: 60px; height: 60px; border-radius: 18px; background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+.merit-item {
+  display: flex; align-items: center; gap: 14px; padding: 6px 12px;
+  border-right: 1px dashed rgba(245, 176, 65, 0.35);
 }
-.stat-number { font-family: 'Outfit', sans-serif; font-size: 34px; font-weight: 800; color: #fff; line-height: 1; }
-.stat-label { font-size: 13px; color: rgba(255, 255, 255, 0.68); margin-top: 4px; font-weight: 500; }
-@media (max-width: 900px) { .stats-container { grid-template-columns: repeat(2, 1fr); padding: 28px 20px; } .stat-box:nth-child(2) { border-right: none; } }
-@media (max-width: 520px) { .stats-container { grid-template-columns: 1fr; } .stat-box { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 18px; } .stat-box:last-child { border-bottom: none; } }
+.merit-item:last-child { border-right: none; }
+.merit-icon {
+  width: 52px; height: 52px; border-radius: 14px; background: rgba(245, 176, 65, 0.16);
+  border: 1px solid rgba(245, 176, 65, 0.4); display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+.stat-number { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 800; color: var(--gold); line-height: 1; }
+.merit-label { font-size: 13px; color: rgba(255,255,255,0.85); font-weight: 600; margin-top: 3px; }
+@media (max-width: 880px) {
+  .merit-box { grid-template-columns: repeat(2, 1fr); }
+  .merit-item:nth-child(2) { border-right: none; }
+}
+@media (max-width: 520px) {
+  .merit-box { grid-template-columns: 1fr; }
+  .merit-item { border-right: none; border-bottom: 1px dashed rgba(245, 176, 65, 0.3); padding-bottom: 14px; }
+  .merit-item:last-child { border-bottom: none; padding-bottom: 6px; }
+}
 
-/* 6. COMMON SECTIONS & ABOUT */
-.section { padding: 90px 24px; position: relative; }
-.container { max-width: 1180px; margin: 0 auto; }
-.sec-badge {
-  display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800;
-  text-transform: uppercase; letter-spacing: 1.5px; color: var(--saffron);
-  background: rgba(255, 138, 0, 0.1); padding: 6px 14px; border-radius: 99px; margin-bottom: 14px;
+/* COMMON SECTION STYLES */
+.section { padding: 82px 22px; }
+.container { max-width: 1220px; margin: 0 auto; }
+.sec-kicker {
+  font-family: 'Caveat', cursive; font-size: 25px; font-weight: 700;
+  color: var(--terracotta); margin-bottom: 4px; display: block;
 }
-.sec-title { font-size: clamp(30px, 4.2vw, 48px); font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 14px; }
-.sec-subtitle { font-size: 16.5px; color: var(--text-muted); max-width: 600px; line-height: 1.65; }
-.about-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; margin-top: 48px; }
-.about-mosaic { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.mosaic-img-main { grid-column: span 2; border-radius: 26px; overflow: hidden; height: 270px; box-shadow: var(--shadow-md); }
-.mosaic-img-sub { border-radius: 22px; overflow: hidden; height: 210px; box-shadow: var(--shadow-sm); }
-.about-mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-.about-mosaic div:hover img { transform: scale(1.06); }
-.govt-seal-badge {
-  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -20%);
-  width: 132px; height: 132px; background: var(--navy); border-radius: 50%; border: 4px solid #fff;
-  box-shadow: 0 14px 35px rgba(11, 19, 43, 0.3); display: flex; align-items: center; justify-content: center; z-index: 4;
+.sec-heading {
+  font-size: clamp(28px, 4vw, 44px); font-weight: 800; color: var(--forest-dark);
+  line-height: 1.15; margin-bottom: 14px;
 }
-.govt-seal-svg { width: 118px; height: 118px; animation: spinSlow 20s linear infinite; }
-.govt-seal-center { position: absolute; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--saffron), var(--gold)); display: flex; align-items: center; justify-content: center; font-size: 20px; }
-.trust-banner-card {
-  background: linear-gradient(135deg, #FFF9EB 0%, #FFF1D0 100%); border: 1px solid rgba(255, 138, 0, 0.25);
-  border-radius: 20px; padding: 18px 22px; display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px;
-}
-.pillars-list { display: grid; gap: 12px; }
-.pillar-item {
-  background: #fff; border: 1px solid var(--border-light); border-radius: 18px;
-  padding: 14px 18px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-sm);
-}
-.pillar-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.pillar-title { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 16px; color: var(--navy); }
-.pillar-sub { font-size: 13px; color: var(--text-soft); }
-.pillar-tag { margin-left: auto; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 99px; background: var(--bg-warm); color: var(--navy); }
-@media (max-width: 920px) { .about-grid { grid-template-columns: 1fr; gap: 40px; } }
+.sec-lead { font-size: 16.5px; color: var(--ink-muted); max-width: 640px; }
 
-/* 7. FEATURES GRID */
-.features-sec { background: var(--bg-warm); }
-.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 48px; }
-.feat-card {
-  background: #fff; border-radius: 26px; padding: 32px 26px; border: 1px solid rgba(15, 23, 42, 0.06);
-  box-shadow: var(--shadow-sm); position: relative; overflow: hidden; transition: 0.35s;
+/* 6. ABOUT OUR INSTITUTION (SCHOOL PROSPECTUS LAYOUT) */
+.about-grid {
+  display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 44px; align-items: stretch; margin-top: 40px;
 }
-.feat-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); }
-.feat-svg-box { width: 68px; height: 68px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 22px; }
-.feat-title { font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
-.feat-desc { font-size: 14.5px; color: var(--text-muted); line-height: 1.65; }
+.prospectus-card {
+  background: var(--forest-dark); color: #fff; border-radius: 24px; padding: 36px 32px;
+  position: relative; overflow: hidden; border: 2px solid var(--gold);
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: var(--shadow-lg);
+}
+.prospectus-seal {
+  width: 118px; height: 118px; border-radius: 50%; background: var(--forest);
+  border: 3px solid var(--gold); display: flex; align-items: center; justify-content: center;
+  position: relative; margin-bottom: 22px;
+}
+.seal-svg { width: 108px; height: 108px; animation: spinSlow 24s linear infinite; }
+.seal-center { position: absolute; font-size: 28px; }
+.prospectus-quote {
+  font-family: 'Playfair Display', serif; font-style: italic; font-size: 21px;
+  line-height: 1.5; color: #FFF8EB; margin-bottom: 22px;
+}
+.trust-stamp {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(245, 176, 65, 0.35);
+  border-radius: 14px; padding: 16px 18px;
+}
+.pillars-stack { display: grid; gap: 14px; }
+.pillar-row {
+  background: #fff; border: 1.5px solid var(--border); border-left: 5px solid var(--forest);
+  border-radius: 14px; padding: 16px 20px; display: flex; align-items: center; gap: 16px;
+  box-shadow: var(--shadow-sm); transition: 0.2s;
+}
+.pillar-row:hover { transform: translateX(4px); border-left-color: var(--marigold); }
+.pillar-emoji {
+  width: 46px; height: 46px; border-radius: 12px; background: var(--paper-warm);
+  display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
+}
+.pillar-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 17px; color: var(--forest-dark); }
+.pillar-meta { font-size: 13.5px; color: var(--ink-muted); }
+.pillar-chip {
+  margin-left: auto; font-size: 12px; font-weight: 800; padding: 4px 12px;
+  border-radius: 99px; background: var(--gold-soft); color: var(--forest-dark); white-space: nowrap;
+}
+@media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
+
+/* 7. WHY CHOOSE US (NOTEBOOK RULE CARDS) */
+.features-sec { background: var(--paper-warm); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 42px; }
+.note-card {
+  background: #fff; border-radius: 18px; padding: 28px 24px;
+  border: 1px solid var(--border); border-top: 5px solid var(--forest);
+  box-shadow: var(--shadow-sm); position: relative; transition: 0.25s;
+}
+.note-card:nth-child(2n) { border-top-color: var(--marigold); }
+.note-card:nth-child(3n) { border-top-color: var(--terracotta); }
+.note-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.note-num {
+  position: absolute; top: 18px; right: 20px; font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 800; color: rgba(15, 61, 62, 0.1);
+}
+.note-icon {
+  width: 56px; height: 56px; border-radius: 14px; background: var(--paper);
+  border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+  font-size: 26px; margin-bottom: 16px;
+}
+.note-title { font-size: 19px; font-weight: 700; color: var(--forest-dark); margin-bottom: 8px; }
+.note-desc { font-size: 14.5px; color: var(--ink-muted); }
 @media (max-width: 900px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 580px) { .features-grid { grid-template-columns: 1fr; } }
 
-/* 8. DIRECT CLASSES SECTION (NURSERY TO CLASS 8 - NO BOXES) */
-.classes-simple-sec { padding: 80px 24px 40px; }
-.classes-simple-banner {
-  max-width: 1180px; margin: 0 auto; background: #ffffff; border: 1.5px solid rgba(15, 23, 42, 0.08);
-  border-radius: 32px; padding: 48px 44px; box-shadow: var(--shadow-md);
-  display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+/* 8. ACADEMIC PATHWAY (NURSERY TO CLASS 8) */
+.pathway-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 38px;
 }
-@media (max-width: 768px) { .classes-simple-banner { padding: 34px 24px; text-align: center; justify-content: center; } }
+.stage-card {
+  background: #fff; border-radius: 20px; padding: 28px 24px;
+  border: 1.5px solid var(--border); box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.stage-pill {
+  align-self: flex-start; font-size: 12px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.7px; padding: 5px 12px; border-radius: 99px;
+}
+.stage-1 .stage-pill { background: #FEF3DC; color: #B45309; }
+.stage-2 .stage-pill { background: #E0F2FE; color: #0369A1; }
+.stage-3 .stage-pill { background: #DCFCE7; color: #15803D; }
+.stage-title { font-size: 22px; font-weight: 800; color: var(--forest-dark); }
+.stage-desc { font-size: 14.5px; color: var(--ink-muted); }
+@media (max-width: 820px) { .pathway-grid { grid-template-columns: 1fr; } }
 
-/* 9. EXAMINATION RESULTS SECTION (NEW TAB REDIRECT) */
-.result-portal-sec { padding: 40px 24px 90px; }
-.result-portal-card {
-  max-width: 1180px; margin: 0 auto; background: linear-gradient(135deg, var(--navy) 0%, #1E3A8A 100%);
-  border-radius: 32px; padding: 52px 48px; color: #fff; position: relative; overflow: hidden;
-  box-shadow: 0 25px 60px -15px rgba(11, 19, 43, 0.35); display: grid; grid-template-columns: 1.2fr 0.8fr;
-  gap: 40px; align-items: center; border: 1px solid rgba(255, 255, 255, 0.14);
+/* 9. CHALKBOARD EXAMINATION RESULTS NOTICEBOARD */
+.chalkboard-sec { padding: 30px 22px 86px; }
+.chalkboard-frame {
+  max-width: 1220px; margin: 0 auto;
+  background: radial-gradient(circle at 20% 20%, #1F4D47 0%, #13312E 70%, #0E2624 100%);
+  border: 12px solid var(--wood-frame); border-radius: 26px;
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.45), var(--shadow-lg);
+  padding: 46px 42px; color: #F4F7F5;
+  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center;
+  position: relative;
 }
-.result-live-pill {
-  display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 183, 3, 0.18);
-  border: 1px solid rgba(255, 183, 3, 0.4); color: var(--gold); font-size: 12px; font-weight: 800;
-  text-transform: uppercase; letter-spacing: 1.2px; padding: 6px 14px; border-radius: 99px; margin-bottom: 18px;
+.chalk-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1.5px dashed rgba(245, 176, 65, 0.7); color: var(--gold);
+  padding: 5px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px;
 }
-.result-portal-title { font-size: clamp(28px, 4vw, 42px); font-weight: 800; line-height: 1.15; margin-bottom: 14px; color: #fff; }
-.result-portal-desc { font-size: 16px; color: rgba(255, 255, 255, 0.8); max-width: 560px; line-height: 1.7; margin-bottom: 28px; }
-.btn-result-newtab {
-  display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(135deg, var(--saffron), var(--gold));
-  color: var(--navy); font-family: 'Outfit', sans-serif; font-size: 16.5px; font-weight: 800;
-  padding: 16px 32px; border-radius: 99px; box-shadow: 0 12px 30px rgba(255, 138, 0, 0.4); transition: 0.3s;
+.chalk-title { font-size: clamp(28px, 3.8vw, 42px); font-weight: 800; color: #fff; margin-bottom: 12px; }
+.chalk-desc { font-size: 16px; color: rgba(244, 247, 245, 0.84); max-width: 560px; margin-bottom: 26px; }
+.btn-chalk-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--gold); color: var(--forest-dark); font-weight: 800; font-size: 16px;
+  padding: 15px 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(245, 176, 65, 0.35);
+  transition: 0.25s;
 }
-.btn-result-newtab:hover { transform: translateY(-3px); }
-.result-visual-box {
-  background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 24px; padding: 26px; text-align: center;
+.btn-chalk-cta:hover { background: #FFC75F; transform: translateY(-2px); }
+
+.chalk-status-card {
+  background: rgba(255, 255, 255, 0.06); border: 1.5px dashed rgba(255, 255, 255, 0.28);
+  border-radius: 18px; padding: 26px; text-align: center;
 }
 .result-status-Dynamic {
-  margin-top: 14px; padding: 12px 16px; border-radius: 14px; background: rgba(11, 19, 43, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.1); font-size: 13.5px; color: rgba(255, 255, 255, 0.9);
+  margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+  background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255,255,255,0.14);
+  font-size: 13.5px; color: #fff;
 }
-@media (max-width: 900px) { .result-portal-card { grid-template-columns: 1fr; padding: 36px 26px; text-align: center; } .result-portal-desc { margin: 0 auto 24px; } }
+@media (max-width: 880px) {
+  .chalkboard-frame { grid-template-columns: 1fr; padding: 32px 22px; border-width: 8px; text-align: center; }
+  .chalk-desc { margin-left: auto; margin-right: auto; }
+}
 
-/* 10. TESTIMONIAL & CONTACT */
-.testimonial-sec { background: var(--navy); color: #fff; padding: 90px 24px; text-align: center; }
-.test-wrap { max-width: 820px; margin: 0 auto; }
-.test-stars { display: inline-flex; gap: 6px; background: rgba(255, 183, 3, 0.14); border: 1px solid rgba(255, 183, 3, 0.3); padding: 6px 18px; border-radius: 99px; color: var(--gold); font-size: 16px; margin-bottom: 24px; }
-.test-quote-text { font-family: 'Fraunces', serif; font-style: italic; font-size: clamp(20px, 3vw, 28px); line-height: 1.55; color: rgba(255, 255, 255, 0.94); margin-bottom: 30px; }
-.test-parent-pill { display: inline-flex; align-items: center; gap: 14px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); padding: 10px 22px 10px 10px; border-radius: 99px; }
-.test-parent-avatar { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--saffron), var(--rose)); display: flex; align-items: center; justify-content: center; font-size: 22px; }
-.contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; margin-top: 44px; align-items: start; }
-.contact-info-stack { display: grid; gap: 14px; margin-bottom: 20px; }
-.c-card { background: #fff; border: 1px solid var(--border-light); border-radius: 20px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; box-shadow: var(--shadow-sm); }
-.c-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.c-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-soft); }
-.c-val { font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 700; color: var(--navy); }
-.map-box { background: #fff; border-radius: 24px; overflow: hidden; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); }
-.map-caption { padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; background: #fff; }
-.enquiry-card { background: #fff; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid rgba(15, 23, 42, 0.08); }
-.enquiry-header { background: linear-gradient(135deg, var(--navy) 0%, #1E3A8A 100%); padding: 28px 30px; color: #fff; }
-.enquiry-header-top { display: flex; align-items: center; gap: 16px; }
-.wa-badge-icon { width: 54px; height: 54px; border-radius: 16px; background: #25D366; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.enquiry-body { padding: 28px 30px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-.form-group { margin-bottom: 16px; }
-.form-label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 7px; }
-.form-control { width: 100%; background: var(--bg-cream); border: 1.5px solid rgba(15, 23, 42, 0.12); border-radius: 14px; padding: 13px 16px; font-family: inherit; font-size: 15px; color: var(--navy); font-weight: 500; outline: none; }
-.form-control:focus { background: #fff; border-color: var(--royal-blue); }
+/* 10. PARENT DIARY NOTE (TESTIMONIAL) */
+.parent-note-sec { padding: 72px 22px; background: var(--paper-warm); border-top: 1px solid var(--border); }
+.diary-card {
+  max-width: 840px; margin: 0 auto; background: #fff; border-radius: 22px;
+  padding: 42px 38px; border: 1.5px solid var(--border); box-shadow: var(--shadow-md);
+  text-align: center; position: relative;
+}
+.diary-pin {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--terracotta); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+  margin: -62px auto 18px; border: 4px solid var(--paper-warm); box-shadow: var(--shadow-sm);
+}
+.diary-stars { color: var(--marigold); font-size: 18px; letter-spacing: 4px; margin-bottom: 16px; }
+.diary-quote {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(19px, 2.6vw, 25px); color: var(--forest-dark); line-height: 1.55; margin-bottom: 24px;
+}
+.diary-author { font-weight: 800; font-size: 15px; color: var(--forest); }
+.diary-role { font-size: 13px; color: var(--ink-soft); }
+
+/* 11. CONTACT & ADMISSION DESK */
+.contact-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; margin-top: 40px; align-items: start; }
+.info-cards { display: grid; gap: 14px; margin-bottom: 20px; }
+.info-tile {
+  background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
+  padding: 16px 18px; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow-sm);
+}
+.info-icon {
+  width: 46px; height: 46px; border-radius: 12px; background: var(--paper-warm);
+  display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+}
+.info-label { font-size: 11.5px; font-weight: 800; text-transform: uppercase; color: var(--ink-soft); }
+.info-val { font-weight: 800; font-size: 15.5px; color: var(--forest-dark); }
+
+.map-frame {
+  background: #fff; border-radius: 18px; overflow: hidden;
+  border: 1.5px solid var(--border); box-shadow: var(--shadow-sm);
+}
+.map-footer { padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; }
+
+.admission-box {
+  background: #fff; border-radius: 22px; overflow: hidden;
+  border: 2px solid var(--forest); box-shadow: var(--shadow-lg);
+}
+.admission-hdr {
+  background: var(--forest); color: #fff; padding: 24px 28px;
+  display: flex; align-items: center; gap: 16px; border-bottom: 3px solid var(--gold);
+}
+.wa-circle {
+  width: 50px; height: 50px; border-radius: 14px; background: #25D366;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.admission-body { padding: 26px 28px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.form-group { margin-bottom: 14px; }
+.form-label { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--forest); margin-bottom: 6px; }
+.form-control {
+  width: 100%; background: var(--paper); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; font-family: inherit; font-size: 15px;
+  color: var(--ink); font-weight: 600; outline: none; transition: 0.2s;
+}
+.form-control:focus { background: #fff; border-color: var(--forest); }
 .submit-wa-btn {
-  width: 100%; background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: #fff;
-  border: none; border-radius: 16px; padding: 16px 24px; font-family: 'Outfit', sans-serif;
-  font-size: 16.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #fff; border: none; border-radius: 12px; padding: 15px 22px;
+  font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 800;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
 }
 @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } .enquiry-body, .enquiry-header { padding: 22px 20px; } }
+@media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } .admission-body, .admission-hdr { padding: 20px; } }
 
-/* 11. FOOTER & MODALS */
-.site-footer { background: #070C1C; color: #fff; padding: 72px 24px 32px; }
-.footer-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.8fr 1fr 1.2fr; gap: 44px; padding-bottom: 44px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-.footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-.footer-brand img { width: 44px; height: 44px; border-radius: 12px; background: #fff; padding: 3px; }
-.footer-desc { font-size: 14px; color: rgba(255,255,255,0.55); max-width: 340px; line-height: 1.7; margin-bottom: 20px; }
-.footer-socials { display: flex; gap: 10px; }
-.soc-btn { width: 38px; height: 38px; border-radius: 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.7); }
-.footer-col h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--gold); margin-bottom: 16px; }
+/* 12. FOOTER */
+.site-footer { background: var(--forest-dark); color: #fff; padding: 64px 22px 28px; border-top: 4px solid var(--gold); }
+.footer-grid {
+  max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: 1.7fr 1fr 1.2fr;
+  gap: 40px; padding-bottom: 38px; border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.footer-brand img { width: 46px; height: 46px; border-radius: 10px; background: #fff; padding: 3px; }
+.footer-desc { font-size: 14px; color: rgba(255,255,255,0.72); max-width: 360px; margin-bottom: 18px; }
+.footer-col h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 14px; }
 .footer-col ul { list-style: none; }
-.footer-col ul li { margin-bottom: 10px; }
-.footer-col ul a { font-size: 14px; color: rgba(255,255,255,0.6); }
-.footer-bottom { max-width: 1180px; margin: 0 auto; padding-top: 26px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: rgba(255,255,255,0.4); }
-@media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } }
+.footer-col ul li { margin-bottom: 9px; }
+.footer-col ul a { font-size: 14px; color: rgba(255,255,255,0.75); }
+.footer-col ul a:hover { color: var(--gold); }
+.footer-bottom {
+  max-width: 1220px; margin: 0 auto; padding-top: 22px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  font-size: 13px; color: rgba(255,255,255,0.55);
+}
+@media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; gap: 28px; } }
 
-.wa-floating { position: fixed; bottom: 24px; right: 24px; z-index: 950; width: 58px; height: 58px; border-radius: 50%; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45); }
-#backTopBtn { position: fixed; bottom: 94px; right: 30px; z-index: 949; width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: #fff; border: 1px solid rgba(255,255,255,0.15); cursor: pointer; display: none; align-items: center; justify-content: center; }
+/* FLOATING BUTTONS & MODALS */
+.wa-floating {
+  position: fixed; bottom: 22px; right: 22px; z-index: 950;
+  width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.45);
+}
+#backTopBtn {
+  position: fixed; bottom: 90px; right: 28px; z-index: 949;
+  width: 44px; height: 44px; border-radius: 50%; background: var(--forest); color: #fff;
+  border: 2px solid var(--gold); cursor: pointer; display: none; align-items: center; justify-content: center; font-weight: 800;
+}
 #backTopBtn.show { display: flex; }
 
-#waModal { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(7, 12, 28, 0.65); backdrop-filter: blur(10px); }
+#waModal { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 41, 42, 0.68); backdrop-filter: blur(8px); }
 #waModal.hidden { display: none; }
-.wa-sheet { background: #fff; border-radius: 26px; width: 100%; max-width: 460px; overflow: hidden; position: relative; z-index: 2; }
-.wa-hdr { background: linear-gradient(135deg, #25D366, #128C7E); padding: 20px 24px; display: flex; align-items: center; gap: 14px; color: #fff; }
-.wa-body { padding: 20px 24px 24px; }
-.wa-pre { background: var(--bg-cream); border: 1px solid var(--border-light); border-radius: 14px; padding: 12px 14px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px; max-height: 120px; overflow-y: auto; white-space: pre-wrap; }
+.wa-sheet { background: #fff; border-radius: 22px; width: 100%; max-width: 460px; overflow: hidden; position: relative; z-index: 2; }
+.wa-hdr { background: linear-gradient(135deg, #25D366, #128C7E); padding: 18px 22px; display: flex; align-items: center; gap: 12px; color: #fff; }
+.wa-body { padding: 20px 22px 22px; }
+.wa-pre { background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 12.5px; color: var(--ink-muted); margin-bottom: 14px; max-height: 120px; overflow-y: auto; white-space: pre-wrap; }
 .wa-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-.wa-btn { padding: 12px; border-radius: 12px; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; border: none; }
+.wa-btn { padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; border: none; }
 .wa-app { background: #25D366; color: #fff; }
-.wa-web { background: var(--royal-blue); color: #fff; }
-.wa-copy { background: var(--bg-warm); color: var(--navy); grid-column: span 2; }
-.wa-cancel { width: 100%; padding: 12px; border-radius: 12px; background: transparent; border: 1px solid var(--border-light); color: var(--text-muted); font-weight: 700; cursor: pointer; }
+.wa-web { background: var(--forest); color: #fff; }
+.wa-copy { background: var(--paper-warm); color: var(--forest-dark); grid-column: span 2; }
+.wa-cancel { width: 100%; padding: 11px; border-radius: 10px; background: transparent; border: 1px solid var(--border); color: var(--ink-muted); font-weight: 800; cursor: pointer; }
 
-/* 🔐 ADMIN MODAL */
-#adminModal { position: fixed; inset: 0; z-index: 99999; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(7, 12, 28, 0.72); backdrop-filter: blur(10px); }
+/* ADMIN MODAL */
+#adminModal { position: fixed; inset: 0; z-index: 99999; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(10, 41, 42, 0.72); backdrop-filter: blur(8px); }
 #adminModal.open { display: flex; }
-.admin-sheet { background: #fff; border-radius: 26px; width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; position: relative; z-index: 2; }
-.admin-hdr { background: linear-gradient(135deg, var(--navy) 0%, #1E3A8A 100%); padding: 22px 26px; display: flex; align-items: center; justify-content: space-between; color: #fff; position: sticky; top: 0; z-index: 5; }
-.admin-close-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; font-size: 18px; cursor: pointer; }
-.admin-body { padding: 24px 26px 28px; }
-.admin-btn-submit { width: 100%; background: linear-gradient(135deg, var(--navy), var(--royal-blue)); color: #fff; border: none; border-radius: 14px; padding: 14px 22px; font-family: 'Outfit', sans-serif; font-size: 15.5px; font-weight: 700; cursor: pointer; }
-.admin-table-wrap { margin-top: 24px; border-top: 1px solid var(--border-light); padding-top: 20px; overflow-x: auto; }
+.admin-sheet { background: #fff; border-radius: 22px; width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; position: relative; z-index: 2; }
+.admin-hdr { background: var(--forest-dark); padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; color: #fff; position: sticky; top: 0; z-index: 5; border-bottom: 3px solid var(--gold); }
+.admin-close-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.1); color: #fff; font-size: 18px; cursor: pointer; }
+.admin-body { padding: 22px 24px 26px; }
+.admin-btn-submit { width: 100%; background: var(--forest); color: #fff; border: none; border-radius: 12px; padding: 13px 20px; font-size: 15px; font-weight: 800; cursor: pointer; }
+.admin-table-wrap { margin-top: 22px; border-top: 1px solid var(--border); padding-top: 18px; overflow-x: auto; }
 .admin-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-.admin-table th, .admin-table td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border-light); }
-.admin-table th { background: var(--bg-warm); font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--navy); font-size: 12px; text-transform: uppercase; }
-.btn-live-toggle { padding: 7px 13px; border-radius: 99px; border: none; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 12px; cursor: pointer; }
+.admin-table th, .admin-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+.admin-table th { background: var(--paper-warm); font-weight: 800; color: var(--forest-dark); font-size: 12px; text-transform: uppercase; }
+.btn-live-toggle { padding: 7px 12px; border-radius: 99px; border: none; font-weight: 800; font-size: 12px; cursor: pointer; }
 .btn-go-live { background: #DCFCE7; color: #15803D; }
 .btn-stop-live { background: #FEE2E2; color: #B91C1C; }
-.btn-del-exam { background: #F1F5F9; color: #EF4444; border: none; padding: 7px 11px; border-radius: 10px; cursor: pointer; margin-left: 6px; font-weight: 700; }
+.btn-del-exam { background: #F1F5F9; color: #DC2626; border: none; padding: 7px 10px; border-radius: 8px; cursor: pointer; margin-left: 6px; font-weight: 800; }
 </style>
 </head>
 
-<body class="bg-grid-pattern">
+<body>
 
 <!-- Reusable WhatsApp SVG Symbol -->
 <svg style="display:none;">
@@ -449,85 +643,75 @@ a { text-decoration: none; color: inherit; }
   </symbol>
 </svg>
 
-<!-- 1. TOP MARQUEE ANNOUNCEMENT STRIP -->
-<div class="top-ticker">
+<!-- 1. TOP SCHOOL NOTICE RIBBON -->
+<div class="top-notice-bar">
   <div class="ticker-track">
     <div class="ticker-item">
-      <span class="ticker-badge">🏆 #1 School</span>
-      <span>#1 in Harsidhi, East Champaran</span>
-      <span class="ticker-dot">✦</span>
-      <span>Run &amp; Managed by <strong style="color:#fff;">Maa Saraswati Educational and Social Welfare Trust</strong></span>
-      <span class="ticker-dot">✦</span>
+      <span class="ticker-tag">🏆 #1 School</span>
+      <span>Harsidhi, East Champaran</span>
+      <span class="ticker-sep">✦</span>
+      <span>Managed by <strong>Maa Saraswati Educational &amp; Social Welfare Trust</strong></span>
+      <span class="ticker-sep">✦</span>
       <span>Registered by Education Dept., Govt. of Bihar</span>
-      <span class="ticker-dot">✦</span>
-      <span style="color:var(--gold);font-weight:700;">Admissions Open: Nursery to Class 8</span>
+      <span class="ticker-sep">✦</span>
+      <span style="color:var(--gold);">Admissions Open: Nursery to Class 8 (CBSE Pattern)</span>
     </div>
     <div class="ticker-item">
-      <span class="ticker-badge">🏆 #1 School</span>
-      <span>#1 in Harsidhi, East Champaran</span>
-      <span class="ticker-dot">✦</span>
-      <span>Run &amp; Managed by <strong style="color:#fff;">Maa Saraswati Educational and Social Welfare Trust</strong></span>
-      <span class="ticker-dot">✦</span>
+      <span class="ticker-tag">🏆 #1 School</span>
+      <span>Harsidhi, East Champaran</span>
+      <span class="ticker-sep">✦</span>
+      <span>Managed by <strong>Maa Saraswati Educational &amp; Social Welfare Trust</strong></span>
+      <span class="ticker-sep">✦</span>
       <span>Registered by Education Dept., Govt. of Bihar</span>
-      <span class="ticker-dot">✦</span>
-      <span style="color:var(--gold);font-weight:700;">Admissions Open: Nursery to Class 8</span>
+      <span class="ticker-sep">✦</span>
+      <span style="color:var(--gold);">Admissions Open: Nursery to Class 8 (CBSE Pattern)</span>
     </div>
   </div>
 </div>
 
-<!-- 🔴 DYNAMIC LIVE RESULT TICKER (STATIC LEFT & RIGHT, SCROLLING MIDDLE AT 32s SPEED) -->
+<!-- 2. DYNAMIC LIVE RESULT TICKER -->
 <div id="live-result-ticker">
   <a id="live-result-ticker-link" href="https://ca-school.github.io/result/" target="_blank" rel="noopener">
     <div class="live-static-left">
-      <span class="live-pulse-pill">
-        <span class="live-pulse-dot"></span>
-        LIVE RESULT
-      </span>
+      <span class="live-pulse-pill"><span class="live-pulse-dot"></span> LIVE RESULT</span>
     </div>
     <div class="live-ticker-viewport">
       <div class="live-ticker-track">
-        <div class="live-ticker-item" id="live-ticker-msg-1">
-          📢 Examination Result is now LIVE! Click here to view your result directly.
-        </div>
-        <div class="live-ticker-item" id="live-ticker-msg-2">
-          📢 Examination Result is now LIVE! Click here to view your result directly.
-        </div>
+        <div class="live-ticker-item" id="live-ticker-msg-1">📢 Examination Result is now LIVE! Click here to view your result directly.</div>
+        <div class="live-ticker-item" id="live-ticker-msg-2">📢 Examination Result is now LIVE! Click here to view your result directly.</div>
       </div>
     </div>
     <div class="live-static-right">
-      <span class="live-ticker-cta">Check Result Now ↗</span>
+      <span class="live-ticker-cta">Check Result ↗</span>
     </div>
   </a>
 </div>
 
-<!-- 2. SMART NAVBAR (DESKTOP PILL / MOBILE HAMBURGER ONLY) -->
-<header class="navbar-wrap" id="navbarWrap">
-  <div class="navbar-inner">
-    <a href="#home" class="brand-link">
-      <div class="brand-logo-wrap">
-        <img src="https://i.postimg.cc/bNgNqbC2/Screenshot-2024-07-06-12-09-05-80-removebg-preview.png" alt="Chanakya Academy">
+<!-- 3. INSTITUTIONAL SCHOOL HEADER -->
+<header class="school-header" id="schoolHeader">
+  <div class="header-inner">
+    <a href="#home" class="crest-brand">
+      <div class="crest-logo">
+        <img src="https://i.postimg.cc/bNgNqbC2/Screenshot-2024-07-06-12-09-05-80-removebg-preview.png" alt="Chanakya Academy Crest">
       </div>
       <div>
-        <div class="brand-name">Chanakya Academy</div>
-        <div class="brand-loc">Ranjita, Harsidhi • East Champaran</div>
+        <div class="crest-title">Chanakya Academy</div>
+        <div class="crest-sub">Ranjita, Harsidhi • East Champaran (Nursery – Class 8)</div>
       </div>
     </a>
 
-    <nav class="nav-links">
-      <a href="#about" class="nav-item">About Us</a>
-      <a href="#features" class="nav-item">Why Us</a>
-      <a href="#classes" class="nav-item">Classes (N–8)</a>
-      <a href="#results" class="nav-item" style="color:var(--saffron);font-weight:700;">Results</a>
-      <a href="#contact" class="nav-item">Location</a>
-      <a href="#admission-enquiry" class="nav-cta">
-        <span>Enroll Child</span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-      <button class="admin-nav-btn" id="openAdminBtn" title="Admin Result Control Panel" aria-label="Admin Result Control Panel">
+    <nav class="school-nav">
+      <a href="#about" class="nav-link">Our School</a>
+      <a href="#features" class="nav-link">Why Us</a>
+      <a href="#classes" class="nav-link">Academics</a>
+      <a href="#results" class="nav-link nav-result-link">Exam Results</a>
+      <a href="#contact" class="nav-link">Campus</a>
+      <a href="#admission-enquiry" class="nav-enroll-btn">🎓 Admission Desk</a>
+      <button class="admin-shield-btn" id="openAdminBtn" title="Admin Result Control Panel" aria-label="Admin Result Control Panel">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="3"/></svg>
       </button>
       <button class="menu-toggle" id="menuToggle" aria-label="Menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
     </nav>
   </div>
@@ -535,300 +719,326 @@ a { text-decoration: none; color: inherit; }
 
 <!-- Mobile Navigation Drawer -->
 <div class="mobile-drawer" id="mobileDrawer">
-  <a href="#home" class="m-link">Home <span>→</span></a>
-  <a href="#about" class="m-link">About Our Trust <span>→</span></a>
-  <a href="#features" class="m-link">Special Features <span>→</span></a>
-  <a href="#classes" class="m-link">Classes (Nursery – Class 8) <span>→</span></a>
-  <a href="#results" class="m-link" style="color:var(--gold);">📊 Exam Results Section <span>→</span></a>
-  <a href="results.html" target="_blank" class="m-link" style="color:#38BDF8;">🏆 All Results Portal (New Tab) <span>↗</span></a>
-  <a href="#contact" class="m-link">Campus &amp; Contact <span>→</span></a>
-  <a href="#admission-enquiry" class="m-link" style="background:var(--saffron);color:var(--navy);font-weight:800;margin-top:8px;justify-content:center;">🎓 Apply for Admission</a>
+  <a href="#home" class="m-link">🏠 Home <span>→</span></a>
+  <a href="#about" class="m-link">🏛️ About Our Trust <span>→</span></a>
+  <a href="#features" class="m-link">⭐ Why Chanakya Academy <span>→</span></a>
+  <a href="#classes" class="m-link">📚 Academics (Nursery – Class 8) <span>→</span></a>
+  <a href="#results" class="m-link" style="color:var(--gold);">📋 Chalkboard Results <span>→</span></a>
+  <a href="results.html" target="_blank" class="m-link" style="color:#7DD3FC;">🏆 All Results Portal <span>↗</span></a>
+  <a href="https://github.com/ca-school/apk/releases/download/13/ChanakyaAcademy-v2.2-release.apk" class="m-link" style="color:#86EFAC;">📱 Download School App <span>↓</span></a>
+  <a href="#contact" class="m-link">📍 Campus &amp; Contact <span>→</span></a>
+  <a href="#admission-enquiry" class="m-link" style="background:var(--gold);color:var(--forest-dark);font-weight:800;margin-top:8px;justify-content:center;">🎓 Apply for Admission</a>
 </div>
 
-<!-- 3. SCHOOL IMAGE BANNER RIGHT BELOW NAVBAR -->
-<div class="school-photo-banner-sec" id="home">
-  <div class="school-photo-frame">
-    <img src="https://ca-school.github.io/chanakyaacademyranjita/1794309997153.png" alt="Chanakya Academy Campus, Ranjita, East Champaran">
-    <div class="school-photo-caption">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <span style="font-size:20px;">🏫</span>
-        <div>
-          <div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:15px;">Chanakya Academy, Ranjita</div>
-          <div style="font-size:12px;color:rgba(255,255,255,0.75);">Harsidhi, East Champaran • Nursery to Class 8 (CBSE Pattern)</div>
-        </div>
-      </div>
-      <a href="#admission-enquiry" style="background:var(--gold);color:var(--navy);font-family:'Outfit',sans-serif;font-weight:800;font-size:12.5px;padding:7px 16px;border-radius:99px;">Admissions Open →</a>
-    </div>
-  </div>
-</div>
-
-<!-- 4. HERO SECTION -->
-<section class="hero">
-  <div class="hero-container">
+<!-- 4. HERO SECTION + SERIALIZED 4-IMAGE AUTO SLIDER -->
+<section class="hero-sec" id="home">
+  <div class="hero-wrap">
     <div>
-      <div class="hero-pill-badge">
-        <span class="hero-pill-icon">🏅</span>
-        <span class="hero-pill-text">#1 Ranked School in Harsidhi, East Champaran</span>
+      <div class="hero-chalk-note">✦ Vidya Dadati Vinayam — Knowledge Gives Humility</div>
+      <div class="hero-badge-strip">
+        <span>🏛️</span> Govt. of Bihar Registered • CBSE Pattern (Nursery to Class 8)
       </div>
 
-      <h1 class="hero-title">
-        Where Every<br>
-        Child <span class="hero-highlight font-serif-italic">
-          Grows
-          <svg class="hero-highlight-svg" viewBox="0 0 220 16" fill="none">
-            <path d="M4 12 C65 2, 155 2, 216 11" stroke="#FF8A00" stroke-width="5" stroke-linecap="round"/>
-          </svg>
-        </span><br>
-        &amp; Shines Bright.
+      <h1 class="hero-heading">
+        Building Brighter <em>Foundations</em> for Tomorrow's Leaders.
       </h1>
 
-      <p class="hero-desc">
-        <strong>Chanakya Academy</strong> blends modern <strong>CBSE curriculum (Nursery to Class 8)</strong> with timeless Indian values in Ranjita, East Champaran — nurturing curious minds with care, discipline, and excellence.
+      <p class="hero-lead">
+        At <strong>Chanakya Academy, Ranjita</strong>, we combine disciplined CBSE academics, caring teachers, and strong Indian values to help every student from <strong>Nursery to Class 8</strong> learn joyfully and excel with confidence.
       </p>
 
-      <div class="hero-actions">
-        <a href="#admission-enquiry" class="btn-primary">
-          <span>🎓 Enroll Your Child</span>
-        </a>
-        <a href="results.html" target="_blank" class="btn-secondary" style="border-color:rgba(255,138,0,0.4);">
-          <span>📊 Exam Results ↗</span>
-        </a>
+      <div class="hero-cta-row">
+        <a href="#admission-enquiry" class="btn-forest">🎓 Apply for Admission</a>
+        <a href="results.html" target="_blank" class="btn-gold-outline">📊 Check Exam Results ↗</a>
       </div>
 
-      <div class="hero-trust-row">
-        <div class="trust-avatars">
-          <div class="trust-avatar" style="background:#2563EB;">A</div>
-          <div class="trust-avatar" style="background:#10B981;">R</div>
-          <div class="trust-avatar" style="background:#F59E0B;">S</div>
-          <div class="trust-avatar" style="background:#7C3AED;">500+</div>
-        </div>
-        <div class="trust-meta">
-          Trusted by <strong>500+ Happy Families</strong> across Harsidhi &amp; East Champaran
-        </div>
+      <div class="hero-trust-strip">
+        <span class="hero-trust-item">✅ 500+ Enrolled Students</span>
+        <span class="hero-trust-item">✅ 25+ Dedicated Teachers</span>
+        <span class="hero-trust-item">✅ 100% Annual Pass Record</span>
       </div>
     </div>
 
-    <div class="hero-card-visual">
-      <img src="https://ca-school.github.io/chanakyaacademyranjita/1794309997153.png" alt="Chanakya Academy School Building">
+    <!-- 🎠 AUTO-SLIDING 4-IMAGE SHOWCASE (CLICK ANY IMAGE -> APK DOWNLOAD) -->
+    <div class="slider-showcase" id="appSliderBox">
+      <div class="slider-top-bar">
+        <div class="slider-live-tag">
+          <span class="slider-dot-pulse"></span>
+          Chanakya Academy Official App Showcase
+        </div>
+        <span class="slider-counter" id="slideCounter">01 / 04</span>
+      </div>
+
+      <div class="carousel-viewport" id="carouselViewport">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Slide 1 -->
+          <a class="carousel-slide" href="https://github.com/ca-school/apk/releases/download/13/ChanakyaAcademy-v2.2-release.apk" title="Click to Download Chanakya Academy App v2.2">
+            <img src="https://raw.githubusercontent.com/ca-school/chanakyaacademyranjita/main/1795872901245.png"
+                 onerror="this.src='https://ca-school.github.io/chanakyaacademyranjita/1795872901245.png'"
+                 alt="Chanakya Academy App Preview 1">
+            <div class="slide-apk-ribbon">
+              <span class="slide-apk-text">📱 Tap image to download Chanakya Academy App (v2.2)</span>
+              <span class="slide-apk-btn">Download APK ↓</span>
+            </div>
+          </a>
+          <!-- Slide 2 -->
+          <a class="carousel-slide" href="https://github.com/ca-school/apk/releases/download/13/ChanakyaAcademy-v2.2-release.apk" title="Click to Download Chanakya Academy App v2.2">
+            <img src="https://raw.githubusercontent.com/ca-school/chanakyaacademyranjita/main/1795872395792.png"
+                 onerror="this.src='https://ca-school.github.io/chanakyaacademyranjita/1795872395792.png'"
+                 alt="Chanakya Academy App Preview 2">
+            <div class="slide-apk-ribbon">
+              <span class="slide-apk-text">📱 Tap image to download Chanakya Academy App (v2.2)</span>
+              <span class="slide-apk-btn">Download APK ↓</span>
+            </div>
+          </a>
+          <!-- Slide 3 -->
+          <a class="carousel-slide" href="https://github.com/ca-school/apk/releases/download/13/ChanakyaAcademy-v2.2-release.apk" title="Click to Download Chanakya Academy App v2.2">
+            <img src="https://raw.githubusercontent.com/ca-school/chanakyaacademyranjita/main/1795872443379.png"
+                 onerror="this.src='https://ca-school.github.io/chanakyaacademyranjita/1795872443379.png'"
+                 alt="Chanakya Academy App Preview 3">
+            <div class="slide-apk-ribbon">
+              <span class="slide-apk-text">📱 Tap image to download Chanakya Academy App (v2.2)</span>
+              <span class="slide-apk-btn">Download APK ↓</span>
+            </div>
+          </a>
+          <!-- Slide 4 -->
+          <a class="carousel-slide" href="https://github.com/ca-school/apk/releases/download/13/ChanakyaAcademy-v2.2-release.apk" title="Click to Download Chanakya Academy App v2.2">
+            <img src="https://raw.githubusercontent.com/ca-school/chanakyaacademyranjita/main/1795872503397.png"
+                 onerror="this.src='https://ca-school.github.io/chanakyaacademyranjita/1795872503397.png'"
+                 alt="Chanakya Academy App Preview 4">
+            <div class="slide-apk-ribbon">
+              <span class="slide-apk-text">📱 Tap image to download Chanakya Academy App (v2.2)</span>
+              <span class="slide-apk-btn">Download APK ↓</span>
+            </div>
+          </a>
+        </div>
+
+        <button type="button" class="carousel-arrow carousel-prev" id="prevSlideBtn" aria-label="Previous Slide">‹</button>
+        <button type="button" class="carousel-arrow carousel-next" id="nextSlideBtn" aria-label="Next Slide">›</button>
+      </div>
+
+      <div class="carousel-footer">
+        <div class="carousel-dots" id="carouselDots">
+          <button type="button" class="c-dot active" data-index="0" aria-label="Slide 1"></button>
+          <button type="button" class="c-dot" data-index="1" aria-label="Slide 2"></button>
+          <button type="button" class="c-dot" data-index="2" aria-label="Slide 3"></button>
+          <button type="button" class="c-dot" data-index="3" aria-label="Slide 4"></button>
+        </div>
+        <div class="carousel-progress-wrap">
+          <div class="carousel-progress-bar" id="carouselProgress"></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 5. ANIMATED STATS RIBBON -->
-<div class="stats-section">
-  <div class="stats-container">
-    <div class="stat-box">
-      <div class="stat-svg-wrap"><span style="font-size:26px;">🎓</span></div>
+<!-- 5. SCHOOL ACHIEVEMENT RIBBON -->
+<div class="merit-strip">
+  <div class="merit-box">
+    <div class="merit-item">
+      <div class="merit-icon">🎓</div>
       <div>
         <div class="stat-number" data-count="500" data-suffix="+">500+</div>
-        <div class="stat-label">Happy Students</div>
+        <div class="merit-label">Happy Scholars</div>
       </div>
     </div>
-    <div class="stat-box">
-      <div class="stat-svg-wrap"><span style="font-size:26px;">👩‍🏫</span></div>
+    <div class="merit-item">
+      <div class="merit-icon">👩‍🏫</div>
       <div>
         <div class="stat-number" data-count="25" data-suffix="+">25+</div>
-        <div class="stat-label">Expert Teachers</div>
+        <div class="merit-label">Qualified Mentors</div>
       </div>
     </div>
-    <div class="stat-box">
-      <div class="stat-svg-wrap"><span style="font-size:26px;">📚</span></div>
+    <div class="merit-item">
+      <div class="merit-icon">📚</div>
       <div>
         <div class="stat-number" data-count="11" data-suffix="">11</div>
-        <div class="stat-label">Class Levels (N to 8)</div>
+        <div class="merit-label">Grades (Nursery – 8)</div>
       </div>
     </div>
-    <div class="stat-box">
-      <div class="stat-svg-wrap"><span style="font-size:26px;">🏆</span></div>
+    <div class="merit-item">
+      <div class="merit-icon">🏆</div>
       <div>
         <div class="stat-number" data-count="100" data-suffix="%">100%</div>
-        <div class="stat-label">Annual Success Rate</div>
+        <div class="merit-label">Annual Success Rate</div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- 6. ABOUT SECTION -->
+<!-- 6. ABOUT OUR INSTITUTION (SCHOOL PROSPECTUS) -->
 <section id="about" class="section">
   <div class="container">
-    <div class="sec-badge">✦ About Our Institution</div>
-    <h2 class="sec-title">Nurturing Excellence <span class="font-serif-italic" style="color:var(--royal-blue);">Since Day One</span></h2>
-    <p class="sec-subtitle">
-      Run and managed by <strong>Maa Saraswati Educational &amp; Social Welfare Trust</strong>, we deliver high-impact CBSE education that empowers children across East Champaran.
+    <span class="sec-kicker">About Our Institution</span>
+    <h2 class="sec-heading">A Trusted Seat of Learning in East Champaran</h2>
+    <p class="sec-lead">
+      Run and managed by <strong>Maa Saraswati Educational &amp; Social Welfare Trust</strong>, Chanakya Academy is committed to shaping disciplined, confident, and academically strong students.
     </p>
 
     <div class="about-grid">
-      <div class="about-mosaic">
-        <div class="mosaic-img-main">
-          <img loading="lazy" src="https://ca-school.github.io/chanakyaacademyranjita/1794309997153.png" alt="Chanakya Academy Campus">
-        </div>
-        <div class="mosaic-img-sub">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=700&auto=format&fit=crop" alt="Classroom Teaching">
-        </div>
-        <div class="mosaic-img-sub">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=700&auto=format&fit=crop" alt="Happy Kids Learning">
+      <div class="prospectus-card">
+        <div>
+          <div class="prospectus-seal" title="Registered by Education Dept., Govt. of Bihar">
+            <svg class="seal-svg" viewBox="0 0 120 120">
+              <defs><path id="sealPath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/></defs>
+              <text fill="#F5B041" font-size="9" font-weight="800" letter-spacing="1.6">
+                <textPath href="#sealPath">★ GOVT. OF BIHAR REGISTERED ★ CHANAKYA</textPath>
+              </text>
+            </svg>
+            <div class="seal-center">🪔</div>
+          </div>
+          <p class="prospectus-quote">
+            "Education is not merely the filling of a notebook, but the lighting of a lifelong lamp of wisdom, discipline, and character."
+          </p>
         </div>
 
-        <div class="govt-seal-badge" title="Registered by Education Dept., Govt. of Bihar">
-          <svg class="govt-seal-svg" viewBox="0 0 120 120">
-            <defs><path id="sealCirclePath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/></defs>
-            <text fill="#FFB703" font-size="9.3" font-weight="800" letter-spacing="1.7">
-              <textPath href="#sealCirclePath">★ GOVT. OF BIHAR REGISTERED ★ CHANAKYA</textPath>
-            </text>
-          </svg>
-          <div class="govt-seal-center">🏛️</div>
+        <div class="trust-stamp">
+          <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:var(--gold);letter-spacing:0.8px;">Official Recognition</div>
+          <div style="font-size:15.5px;font-weight:800;margin-top:3px;">Maa Saraswati Educational &amp; Social Welfare Trust</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.78);margin-top:2px;">Registered by Education Department, Government of Bihar</div>
         </div>
       </div>
 
-      <div>
-        <div class="trust-banner-card">
-          <div style="font-size:28px;line-height:1;">🪔</div>
+      <div class="pillars-stack">
+        <div class="pillar-row">
+          <div class="pillar-emoji">📖</div>
           <div>
-            <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;color:var(--saffron);letter-spacing:0.8px;">Recognized &amp; Trusted</div>
-            <div style="font-size:14.5px;font-weight:700;color:var(--navy);margin-top:2px;">
-              Run by Maa Saraswati Educational and Social Welfare Trust
-            </div>
-            <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">
-              Registered by Education Department, Government of Bihar
-            </div>
+            <div class="pillar-name">CBSE Based Curriculum</div>
+            <div class="pillar-meta">Strong conceptual clarity in English, Maths &amp; Science</div>
           </div>
+          <span class="pillar-chip">Nursery – 8</span>
         </div>
-
-        <div class="pillars-list">
-          <div class="pillar-item">
-            <div class="pillar-icon" style="background:rgba(37,99,235,0.1);color:var(--royal-blue);">📚</div>
-            <div>
-              <div class="pillar-title">CBSE Based Curriculum</div>
-              <div class="pillar-sub">Strong conceptual foundation</div>
-            </div>
-            <span class="pillar-tag">Nursery – Class 8</span>
+        <div class="pillar-row">
+          <div class="pillar-emoji">👩‍🏫</div>
+          <div>
+            <div class="pillar-name">Dedicated &amp; Caring Faculty</div>
+            <div class="pillar-meta">Individual attention so no child is ever left behind</div>
           </div>
-          <div class="pillar-item">
-            <div class="pillar-icon" style="background:rgba(16,185,129,0.1);color:var(--emerald);">👩‍🏫</div>
-            <div>
-              <div class="pillar-title">Expert Qualified Faculty</div>
-              <div class="pillar-sub">Dedicated personal attention</div>
-            </div>
-            <span class="pillar-tag">25+ Teachers</span>
+          <span class="pillar-chip">25+ Teachers</span>
+        </div>
+        <div class="pillar-row">
+          <div class="pillar-emoji">🏅</div>
+          <div>
+            <div class="pillar-name">100% Proven Track Record</div>
+            <div class="pillar-meta">Consistent academic toppers &amp; competitive readiness</div>
           </div>
-          <div class="pillar-item">
-            <div class="pillar-icon" style="background:rgba(255,138,0,0.12);color:var(--saffron);">🏆</div>
-            <div>
-              <div class="pillar-title">100% Proven Success Rate</div>
-              <div class="pillar-sub">Consistent academic excellence</div>
-            </div>
-            <span class="pillar-tag">Every Year</span>
+          <span class="pillar-chip">Every Year</span>
+        </div>
+        <div class="pillar-row">
+          <div class="pillar-emoji">🏫</div>
+          <div>
+            <div class="pillar-name">Safe &amp; Disciplined Campus</div>
+            <div class="pillar-meta">Ranjita, Harsidhi, East Champaran, Bihar</div>
           </div>
-          <div class="pillar-item">
-            <div class="pillar-icon" style="background:rgba(244,63,94,0.1);color:var(--rose);">❤️</div>
-            <div>
-              <div class="pillar-title">Child-Friendly Safe Campus</div>
-              <div class="pillar-sub">Ranjita, Harsidhi, East Champaran</div>
-            </div>
-            <span class="pillar-tag">Mon–Sat • 8AM–3PM</span>
-          </div>
+          <span class="pillar-chip">8 AM – 3 PM</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 7. FEATURES SECTION -->
+<!-- 7. WHY PARENTS CHOOSE US (NOTEBOOK RULE CARDS) -->
 <section id="features" class="section features-sec">
   <div class="container">
-    <div style="text-align:center;max-width:640px;margin:0 auto;">
-      <div class="sec-badge">✦ Why Parents Choose Us</div>
-      <h2 class="sec-title">What Makes Chanakya Academy <span class="font-serif-italic" style="color:var(--saffron);">Special</span></h2>
-      <p class="sec-subtitle" style="margin:0 auto;">
-        A modern educational ecosystem rooted in discipline, curiosity, and strong moral character.
+    <div style="text-align:center;max-width:650px;margin:0 auto;">
+      <span class="sec-kicker">The Chanakya Difference</span>
+      <h2 class="sec-heading">Why Families Across Harsidhi Trust Us</h2>
+      <p class="sec-lead" style="margin:0 auto;">
+        Six core academic commitments that make every school day meaningful, joyful, and inspiring.
       </p>
     </div>
 
     <div class="features-grid">
-      <div class="feat-card">
-        <div class="feat-svg-box" style="background:rgba(37,99,235,0.1);font-size:30px;">📖</div>
-        <h3 class="feat-title">Quality CBSE Education</h3>
-        <p class="feat-desc">High-quality education with focus on deep conceptual clarity, English communication, and practical knowledge application.</p>
+      <div class="note-card">
+        <span class="note-num">01</span>
+        <div class="note-icon">📚</div>
+        <h3 class="note-title">Strong CBSE Academics</h3>
+        <p class="note-desc">Structured syllabus emphasizing deep conceptual understanding, fluent English speaking, and daily practice.</p>
       </div>
-      <div class="feat-card">
-        <div class="feat-svg-box" style="background:rgba(16,185,129,0.1);font-size:30px;">👩‍🏫</div>
-        <h3 class="feat-title">Expert Caring Faculty</h3>
-        <p class="feat-desc">25+ highly qualified and compassionate teachers dedicated to mentoring every child with personalized attention.</p>
+      <div class="note-card">
+        <span class="note-num">02</span>
+        <div class="note-icon">👩‍🏫</div>
+        <h3 class="note-title">Personal Mentorship</h3>
+        <p class="note-desc">25+ experienced teachers who guide every child with patience, warmth, and regular doubt-clearing sessions.</p>
       </div>
-      <div class="feat-card">
-        <div class="feat-svg-box" style="background:rgba(255,138,0,0.12);font-size:30px;">⭐</div>
-        <h3 class="feat-title">100% Proven Results</h3>
-        <p class="feat-desc">100% success rate every year — preparing students thoroughly for competitive exams and senior board classes.</p>
+      <div class="note-card">
+        <span class="note-num">03</span>
+        <div class="note-icon">⭐</div>
+        <h3 class="note-title">100% Exam Excellence</h3>
+        <p class="note-desc">Regular weekly tests and term assessments prepare students thoroughly for senior classes and competitions.</p>
       </div>
-      <div class="feat-card">
-        <div class="feat-svg-box" style="background:rgba(124,58,237,0.1);font-size:30px;">🎨</div>
-        <h3 class="feat-title">Holistic Growth</h3>
-        <p class="feat-desc">Beyond textbooks — nurturing creativity, public speaking, sports, moral character, and critical thinking.</p>
+      <div class="note-card">
+        <span class="note-num">04</span>
+        <div class="note-icon">🎨</div>
+        <h3 class="note-title">All-Round Development</h3>
+        <p class="note-desc">Morning assemblies, quizzes, drawing, debates, sports, and cultural celebrations build stage confidence.</p>
       </div>
-      <div class="feat-card">
-        <div class="feat-svg-box" style="background:rgba(14,165,233,0.1);font-size:30px;">🛡️</div>
-        <h3 class="feat-title">Safe &amp; Joyful Environment</h3>
-        <p class="feat-desc">A secure, disciplined, and welcoming campus in Ranjita where every student feels valued and protected.</p>
+      <div class="note-card">
+        <span class="note-num">05</span>
+        <div class="note-icon">🛡️</div>
+        <h3 class="note-title">Safe, Welcoming Campus</h3>
+        <p class="note-desc">A clean, secure, and disciplined environment in Ranjita where children feel happy and protected.</p>
       </div>
-      <div class="feat-card">
-        <div class="feat-svg-box" style="background:rgba(244,63,94,0.1);font-size:30px;">🤝</div>
-        <h3 class="feat-title">Strong Parent Partnership</h3>
-        <p class="feat-desc">Regular parent-teacher meetings and transparent updates ensure every child's progress is celebrated together.</p>
+      <div class="note-card">
+        <span class="note-num">06</span>
+        <div class="note-icon">🤝</div>
+        <h3 class="note-title">Parent-Teacher Connect</h3>
+        <p class="note-desc">Regular PTMs, online results portal, and our official school app keep parents informed at every step.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 8. CLASSES WE OFFER (DIRECT NURSERY TO CLASS 8 — NO BOXES) -->
-<section id="classes" class="classes-simple-sec">
-  <div class="classes-simple-banner">
-    <div style="max-width:700px;">
-      <div class="sec-badge">✦ Academic Programs</div>
-      <h2 class="sec-title" style="margin-bottom:10px;">
-        Classes We Offer: <span class="font-serif-italic" style="color:var(--royal-blue);">Nursery to Class 8</span>
-      </h2>
-      <p class="sec-subtitle" style="max-width:100%;">
-        Complete <strong>CBSE pattern education</strong> right from foundational Pre-Primary (<strong>Nursery, LKG &amp; UKG</strong>) through Primary and Middle School up to <strong>Class 8</strong> with dedicated focus on English, Mathematics, Science, and competitive exam readiness.
-      </p>
+<!-- 8. ACADEMICS PATHWAY (NURSERY TO CLASS 8) -->
+<section id="classes" class="section">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+      <div>
+        <span class="sec-kicker">Academic Journey</span>
+        <h2 class="sec-heading">Classes We Offer: Nursery to Class 8</h2>
+        <p class="sec-lead">A thoughtfully structured CBSE progression from a child's very first classroom step to Middle School mastery.</p>
+      </div>
+      <a href="#admission-enquiry" class="btn-forest">Enroll Your Child →</a>
     </div>
+
+    <div class="pathway-grid">
+      <div class="stage-card stage-1">
+        <span class="stage-pill">Pre-Primary Wing</span>
+        <h3 class="stage-title">Nursery, LKG &amp; UKG</h3>
+        <p class="note-desc">Play-way phonics, number sense, storytelling, rhymes, motor skills, and joyful classroom habits.</p>
+      </div>
+      <div class="stage-card stage-2">
+        <span class="stage-pill">Primary Wing</span>
+        <h3 class="stage-title">Class 1 to Class 5</h3>
+        <p class="note-desc">Strong literacy in English &amp; Hindi, core Mathematics, Environmental Studies, Computer basics, and moral values.</p>
+      </div>
+      <div class="stage-card stage-3">
+        <span class="stage-pill">Middle Wing</span>
+        <h3 class="stage-title">Class 6 to Class 8</h3>
+        <p class="note-desc">In-depth Science, Mathematics, Social Studies, grammar mastery, and scholarship/competitive exam foundation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. CHALKBOARD EXAMINATION RESULTS NOTICEBOARD -->
+<section id="results" class="chalkboard-sec">
+  <div class="chalkboard-frame">
     <div>
-      <a href="#admission-enquiry" class="btn-primary">
-        <span>Apply for Admission (Nursery – 8) →</span>
+      <div class="chalk-badge">📋 Official School Noticeboard</div>
+      <h2 class="chalk-title">Examination Results Portal</h2>
+      <p class="chalk-desc">
+        Access year-wise examination results and verified mark-sheet links for Chanakya Academy. Open the complete Result Directory in a new tab to check your ward's performance.
+      </p>
+      <a href="results.html" target="_blank" rel="noopener" class="btn-chalk-cta">
+        Open Exam Results Portal ↗
       </a>
     </div>
-  </div>
-</section>
 
-<!-- 9. EXAMINATION RESULTS SECTION (REDIRECTS TO NEW TAB) -->
-<section id="results" class="result-portal-sec">
-  <div class="result-portal-card">
-    <div>
-      <div class="result-live-pill">
-        <span>📊 Official Result Portal</span>
-      </div>
-      <h2 class="result-portal-title">
-        Check Examination <span class="font-serif-italic" style="color:var(--gold);">Results Online</span>
-      </h2>
-      <p class="result-portal-desc">
-        View year-wise examination results and official result links for Chanakya Academy. Click the button below to open the complete Year-Wise Result Table in a new tab.
-      </p>
-      <div>
-        <a href="results.html" target="_blank" rel="noopener" class="btn-result-newtab">
-          <span>Open Exam Results Portal ↗</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="result-visual-box">
-      <div style="width:68px;height:68px;border-radius:20px;background:rgba(255,183,3,0.18);border:1px solid rgba(255,183,3,0.35);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:32px;">
-        🏆
-      </div>
-      <div style="font-family:'Outfit',sans-serif;font-size:20px;font-weight:800;color:#fff;">
-        Year-Wise Exam Directory
-      </div>
-      <div style="font-size:13px;color:rgba(255,255,255,0.7);margin-top:4px;">
-        Real-Time Result Status &amp; Direct Links
-      </div>
+    <div class="chalk-status-card">
+      <div style="font-size:38px;margin-bottom:8px;">🏆</div>
+      <div class="font-chalk" style="font-size:28px;color:var(--gold);line-height:1.1;">Live Result Board</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.75);margin-top:4px;">Real-time updates from School Admin</div>
       <div class="result-status-Dynamic" id="homeResultLiveBox">
         Checking live exam announcements...
       </div>
@@ -836,95 +1046,84 @@ a { text-decoration: none; color: inherit; }
   </div>
 </section>
 
-<!-- 10. PARENT TESTIMONIAL SECTION -->
-<section class="testimonial-sec">
-  <div class="test-wrap">
-    <div class="test-stars">★ ★ ★ ★ ★</div>
-    <p class="test-quote-text">
+<!-- 10. PARENT DIARY NOTE (TESTIMONIAL) -->
+<section class="parent-note-sec">
+  <div class="diary-card">
+    <div class="diary-pin">📌</div>
+    <div class="diary-stars">★ ★ ★ ★ ★</div>
+    <p class="diary-quote">
       "Chanakya Academy has been instrumental in shaping my child's future. The teachers are caring, the environment is positive, and the education quality is excellent. We are proud to be part of this wonderful institution."
     </p>
-    <div class="test-parent-pill">
-      <div class="test-parent-avatar">👩</div>
-      <div style="text-align:left;">
-        <div style="font-weight:700;font-size:15px;color:#fff;">A Happy Parent</div>
-        <div style="font-size:12px;color:rgba(255,255,255,0.65);">Parent of Class 5 Student • Harsidhi</div>
-      </div>
-    </div>
+    <div class="diary-author">A Happy Parent</div>
+    <div class="diary-role">Parent of Class 5 Student • Harsidhi, East Champaran</div>
   </div>
 </section>
 
-<!-- 11. CONTACT & WHATSAPP ADMISSION ENQUIRY -->
+<!-- 11. CAMPUS VISIT & WHATSAPP ADMISSION ENQUIRY -->
 <section id="contact" class="section">
   <div class="container">
-    <div class="sec-badge">✦ Visit or Enquire</div>
-    <h2 class="sec-title">Start Your Child's <span class="font-serif-italic" style="color:var(--royal-blue);">Journey Today</span></h2>
-    <p class="sec-subtitle">
-      Visit our campus in Ranjita, Harsidhi or send an instant Admission Enquiry directly to our WhatsApp desk.
-    </p>
+    <span class="sec-kicker">Visit Our Campus</span>
+    <h2 class="sec-heading">School Office &amp; Admission Desk</h2>
+    <p class="sec-lead">Meet us in person at Ranjita, Harsidhi or submit an instant admission enquiry directly on WhatsApp.</p>
 
     <div class="contact-grid">
       <div>
-        <div class="contact-info-stack">
-          <div class="c-card">
-            <div class="c-icon" style="background:rgba(37,99,235,0.1);color:var(--royal-blue);">📍</div>
+        <div class="info-cards">
+          <div class="info-tile">
+            <div class="info-icon">📍</div>
             <div>
-              <div class="c-label">Campus Address</div>
-              <div class="c-val">Ranjita, Harsidhi, East Champaran, Bihar – 845422</div>
+              <div class="info-label">Campus Address</div>
+              <div class="info-val">Ranjita, Harsidhi, East Champaran, Bihar – 845422</div>
             </div>
           </div>
-          <div class="c-card">
-            <div class="c-icon" style="background:rgba(16,185,129,0.1);color:var(--emerald);">⏰</div>
+          <div class="info-tile">
+            <div class="info-icon">🔔</div>
             <div>
-              <div class="c-label">School Hours</div>
-              <div class="c-val">Monday – Saturday: 8:00 AM – 3:00 PM</div>
+              <div class="info-label">School Bell Timings</div>
+              <div class="info-val">Monday – Saturday: 8:00 AM – 3:00 PM</div>
             </div>
           </div>
-          <div class="c-card">
-            <div class="c-icon" style="background:rgba(255,138,0,0.12);color:var(--saffron);">📞</div>
+          <div class="info-tile">
+            <div class="info-icon">📞</div>
             <div>
-              <div class="c-label">Direct Phone &amp; WhatsApp</div>
-              <a href="tel:+919470260589" class="c-val" style="color:var(--royal-blue);">+91 9470260589</a>
+              <div class="info-label">Admission Helpline &amp; WhatsApp</div>
+              <a href="tel:+919470260589" class="info-val" style="color:var(--sky-ink);">+91 9470260589</a>
             </div>
           </div>
-          <div class="c-card">
-            <div class="c-icon" style="background:rgba(124,58,237,0.1);color:var(--violet);">✉️</div>
+          <div class="info-tile">
+            <div class="info-icon">✉️</div>
             <div>
-              <div class="c-label">Official Email</div>
-              <a href="mailto:chanakyaacademyranjita@gmail.com" class="c-val" style="font-size:14.5px;word-break:break-all;">chanakyaacademyranjita@gmail.com</a>
+              <div class="info-label">Official Email</div>
+              <a href="mailto:chanakyaacademyranjita@gmail.com" class="info-val" style="font-size:14px;word-break:break-all;">chanakyaacademyranjita@gmail.com</a>
             </div>
           </div>
         </div>
 
-        <div class="map-box">
-          <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3565.0620324533966!2d84.71520977352692!3d26.67849847012011!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x28a52d99dc16875b%3A0x3ceb699e16e389c3!2sCHANAKYA%20ACADEMY%2C%20RANJITA!5e0!3m2!1sen!2sin!4v1766467125084!5m2!1sen!2sin" 
+        <div class="map-frame">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3565.0620324533966!2d84.71520977352692!3d26.67849847012011!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x28a52d99dc16875b%3A0x3ceb699e16e389c3!2sCHANAKYA%20ACADEMY%2C%20RANJITA!5e0!3m2!1sen!2sin!4v1766467125084!5m2!1sen!2sin"
             width="100%" height="230" style="border:0;display:block;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
           </iframe>
-          <div class="map-caption">
-            <div>
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-soft);">Google Maps Location</div>
-              <div style="font-size:14px;font-weight:700;color:var(--navy);">Chanakya Academy, Ranjita</div>
-            </div>
-            <span style="font-size:12px;font-weight:700;color:var(--emerald);background:rgba(16,185,129,0.1);padding:5px 12px;border-radius:99px;">📍 East Champaran</span>
+          <div class="map-footer">
+            <strong style="font-size:14px;color:var(--forest-dark);">Chanakya Academy, Ranjita</strong>
+            <span style="font-size:12px;font-weight:800;color:var(--forest);background:var(--gold-soft);padding:4px 10px;border-radius:99px;">📍 East Champaran</span>
           </div>
         </div>
       </div>
 
       <div id="admission-enquiry">
-        <div class="enquiry-card" id="enquiryCardBox">
-          <div class="enquiry-header">
-            <div class="enquiry-header-top">
-              <div class="wa-badge-icon">
-                <svg width="28" height="28" fill="white"><use href="#wa-icon"/></svg>
-              </div>
-              <div>
-                <h3 style="font-size:22px;font-weight:800;line-height:1.2;">Admission Enquiry</h3>
-                <p style="font-size:13px;color:rgba(255,255,255,0.75);margin-top:3px;">Get instant admission details on WhatsApp</p>
-              </div>
+        <div class="admission-box">
+          <div class="admission-hdr">
+            <div class="wa-circle">
+              <svg width="26" height="26" fill="white"><use href="#wa-icon"/></svg>
+            </div>
+            <div>
+              <h3 style="font-size:22px;font-weight:800;line-height:1.2;">Admission Enquiry Form</h3>
+              <p style="font-size:13px;color:rgba(255,255,255,0.82);margin-top:2px;">Instant fee &amp; admission details via WhatsApp</p>
             </div>
           </div>
 
-          <div class="enquiry-body">
+          <div class="admission-body">
             <form id="contactForm">
               <div class="form-row">
                 <div>
@@ -985,19 +1184,17 @@ a { text-decoration: none; color: inherit; }
       <div class="footer-brand">
         <img src="https://i.postimg.cc/bNgNqbC2/Screenshot-2024-07-06-12-09-05-80-removebg-preview.png" alt="Chanakya Academy Logo">
         <div>
-          <div style="font-family:'Outfit',sans-serif;font-size:19px;font-weight:800;color:#fff;">Chanakya Academy</div>
+          <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:800;">Chanakya Academy</div>
           <div style="font-size:12px;color:var(--gold);">Ranjita, Harsidhi • East Champaran</div>
         </div>
       </div>
       <p class="footer-desc">
-        Leading CBSE pattern school from Nursery to Class 8. Run &amp; managed by <strong>Maa Saraswati Educational &amp; Social Welfare Trust</strong>. Registered by Education Dept., Govt. of Bihar.
+        CBSE pattern school from Nursery to Class 8. Run &amp; managed by <strong>Maa Saraswati Educational &amp; Social Welfare Trust</strong>. Registered by Education Dept., Govt. of Bihar.
       </p>
-      <div class="footer-socials">
-        <a href="#" class="soc-btn wa-link" data-wa="919470260589" aria-label="WhatsApp">
-          <svg width="15" height="15" fill="currentColor"><use href="#wa-icon"/></svg>
-        </a>
-        <a href="tel:+919470260589" class="soc-btn" aria-label="Call Us">📞</a>
-      </div>
+      <a href="https://github.com/ca-school/apk/releases/download/13/ChanakyaAcademy-v2.2-release.apk"
+         style="display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--forest-dark);font-weight:800;font-size:13px;padding:9px 16px;border-radius:10px;">
+        📱 Download Official School App (v2.2) ↓
+      </a>
     </div>
 
     <div class="footer-col">
@@ -1007,8 +1204,8 @@ a { text-decoration: none; color: inherit; }
         <li><a href="#about">About Our Trust</a></li>
         <li><a href="#features">Why Chanakya Academy</a></li>
         <li><a href="#classes">Classes (Nursery – 8)</a></li>
-        <li><a href="results.html" target="_blank" style="color:var(--gold);font-weight:700;">Examination Results ↗</a></li>
-        <li><a href="#admission-enquiry">Online Admission Enquiry</a></li>
+        <li><a href="results.html" target="_blank" style="color:var(--gold);font-weight:800;">Examination Results ↗</a></li>
+        <li><a href="#admission-enquiry">Admission Enquiry</a></li>
       </ul>
     </div>
 
@@ -1018,20 +1215,20 @@ a { text-decoration: none; color: inherit; }
         <li><a href="tel:+919470260589">📞 +91 9470260589</a></li>
         <li><a href="mailto:chanakyaacademyranjita@gmail.com">✉️ chanakyaacademyranjita@gmail.com</a></li>
         <li><a href="#contact">📍 Ranjita, Harsidhi, East Champaran – 845422</a></li>
-        <li><a href="#contact">⏰ Mon – Sat: 8:00 AM – 3:00 PM</a></li>
+        <li><a href="#contact">🔔 Mon – Sat: 8:00 AM – 3:00 PM</a></li>
       </ul>
     </div>
   </div>
 
   <div class="footer-bottom">
     <div>© 2026 Chanakya Academy, Ranjita • All rights reserved.</div>
-    <div>Crafted with ❤️ for Future Leaders of Bihar</div>
+    <div>Nurturing Future Leaders of Bihar</div>
   </div>
 </footer>
 
 <!-- FLOATING WHATSAPP & BACK TO TOP -->
 <a href="#" class="wa-floating wa-link" data-wa="919470260589" aria-label="Chat on WhatsApp">
-  <svg width="28" height="28" fill="white"><use href="#wa-icon"/></svg>
+  <svg width="26" height="26" fill="white"><use href="#wa-icon"/></svg>
 </a>
 <button id="backTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to Top">↑</button>
 
@@ -1042,8 +1239,8 @@ a { text-decoration: none; color: inherit; }
     <div class="wa-hdr">
       <svg width="24" height="24" fill="white"><use href="#wa-icon"/></svg>
       <div>
-        <div style="font-family:'Outfit',sans-serif;font-size:17px;font-weight:800;">Send via WhatsApp</div>
-        <div style="font-size:12px;opacity:0.85;">Chanakya Academy Admission Desk</div>
+        <div style="font-size:17px;font-weight:800;">Send via WhatsApp</div>
+        <div style="font-size:12px;opacity:0.9;">Chanakya Academy Admission Desk</div>
       </div>
     </div>
     <div class="wa-body">
@@ -1058,15 +1255,15 @@ a { text-decoration: none; color: inherit; }
   </div>
 </div>
 
-<!-- 🔐 ADMIN EXAM & RESULT CONTROL MODAL -->
+<!-- ADMIN EXAM & RESULT CONTROL MODAL -->
 <div id="adminModal">
   <div id="adminBackdrop" style="position:absolute;inset:0;"></div>
   <div class="admin-sheet">
     <div class="admin-hdr">
       <div style="display:flex;align-items:center;gap:12px;">
-        <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,183,3,0.2);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;">🛡️</div>
+        <div style="width:40px;height:40px;border-radius:10px;background:rgba(245,176,65,0.2);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;">🛡️</div>
         <div>
-          <div style="font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;">Admin Result Control Panel</div>
+          <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:800;">Admin Result Control Panel</div>
           <div style="font-size:12px;color:rgba(255,255,255,0.75);">Chanakya Academy • Exam &amp; Live Ticker Manager</div>
         </div>
       </div>
@@ -1074,7 +1271,6 @@ a { text-decoration: none; color: inherit; }
     </div>
 
     <div class="admin-body">
-      <!-- STEP 1: PASSWORD LOGIN -->
       <div id="adminLoginView">
         <div class="form-group">
           <label class="form-label">Admin Password *</label>
@@ -1083,7 +1279,6 @@ a { text-decoration: none; color: inherit; }
         <button type="button" id="adminLoginBtn" class="admin-btn-submit">Unlock Admin Panel →</button>
       </div>
 
-      <!-- STEP 2: ADD EXAM & MANAGE LIVE RESULTS -->
       <div id="adminDashboardView" style="display:none;">
         <form id="addExamForm">
           <div class="form-row">
@@ -1097,16 +1292,16 @@ a { text-decoration: none; color: inherit; }
             </div>
           </div>
           <div class="form-group">
-            <label class="form-label">Result Page Link (Prefilled &amp; Editable) *</label>
-            <input type="url" id="examLinkInput" class="form-control" value="https://ca-school.github.io/result/" placeholder="https://ca-school.github.io/result/" required />
+            <label class="form-label">Result Page Link *</label>
+            <input type="url" id="examLinkInput" class="form-control" value="https://ca-school.github.io/result/" required />
           </div>
           <button type="submit" class="admin-btn-submit">+ Add Exam to Result Table (Initially Disabled)</button>
         </form>
 
         <div class="admin-table-wrap">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-            <h4 style="font-size:15px;color:var(--navy);">All Exams (Click "Make Result Live" to Enable Link &amp; Start Ticker)</h4>
-            <a href="results.html" target="_blank" style="font-size:12.5px;font-weight:700;color:var(--royal-blue);">View Results Page ↗</a>
+            <h4 style="font-size:15px;color:var(--forest-dark);">All Exams (Toggle Live Result &amp; Ticker)</h4>
+            <a href="results.html" target="_blank" style="font-size:12.5px;font-weight:800;color:var(--sky-ink);">View Results Page ↗</a>
           </div>
           <table class="admin-table">
             <thead>
@@ -1127,30 +1322,88 @@ a { text-decoration: none; color: inherit; }
   </div>
 </div>
 
-<!-- 13. SITE JAVASCRIPT -->
+<!-- 13. SITE & AUTO-SLIDER JAVASCRIPT -->
 <script>
-var navbarWrap = document.getElementById('navbarWrap');
+// Header & Back-to-top scroll behavior
+var schoolHeader = document.getElementById('schoolHeader');
 var backTopBtn = document.getElementById('backTopBtn');
-
 function handleScroll() {
   var y = window.scrollY || window.pageYOffset;
-  navbarWrap.classList.toggle('scrolled', y > 60);
-  backTopBtn.classList.toggle('show', y > 450);
+  schoolHeader.classList.toggle('scrolled', y > 40);
+  backTopBtn.classList.toggle('show', y > 420);
 }
 window.addEventListener('scroll', handleScroll, { passive: true });
 handleScroll();
 
+// Mobile drawer
 var menuToggle = document.getElementById('menuToggle');
 var mobileDrawer = document.getElementById('mobileDrawer');
-menuToggle.addEventListener('click', function() {
-  mobileDrawer.classList.toggle('open');
-});
+menuToggle.addEventListener('click', function() { mobileDrawer.classList.toggle('open'); });
 document.querySelectorAll('.m-link').forEach(function(link) {
-  link.addEventListener('click', function() {
-    mobileDrawer.classList.remove('open');
-  });
+  link.addEventListener('click', function() { mobileDrawer.classList.remove('open'); });
 });
 
+// 🎠 Serialized Auto-Sliding 4-Image Carousel
+(function initCarousel() {
+  var track = document.getElementById('carouselTrack');
+  var dots = document.querySelectorAll('.c-dot');
+  var counter = document.getElementById('slideCounter');
+  var progressBar = document.getElementById('carouselProgress');
+  var sliderBox = document.getElementById('appSliderBox');
+  var prevBtn = document.getElementById('prevSlideBtn');
+  var nextBtn = document.getElementById('nextSlideBtn');
+  var total = 4;
+  var current = 0;
+  var intervalMs = 3500;
+  var timer = null;
+
+  function restartProgress() {
+    progressBar.style.animation = 'none';
+    void progressBar.offsetWidth;
+    progressBar.style.animation = 'progressFill ' + intervalMs + 'ms linear forwards';
+  }
+
+  function goToSlide(index) {
+    current = (index + total) % total;
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    counter.textContent = '0' + (current + 1) + ' / 0' + total;
+    dots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
+    restartProgress();
+  }
+
+  function startAuto() {
+    stopAuto();
+    restartProgress();
+    timer = setInterval(function() { goToSlide(current + 1); }, intervalMs);
+  }
+  function stopAuto() {
+    if (timer) { clearInterval(timer); timer = null; }
+    progressBar.style.animationPlayState = 'paused';
+  }
+
+  prevBtn.addEventListener('click', function(e) { e.preventDefault(); e.stopPropagation(); goToSlide(current - 1); startAuto(); });
+  nextBtn.addEventListener('click', function(e) { e.preventDefault(); e.stopPropagation(); goToSlide(current + 1); startAuto(); });
+  dots.forEach(function(dot) {
+    dot.addEventListener('click', function() { goToSlide(parseInt(dot.getAttribute('data-index'), 10)); startAuto(); });
+  });
+
+  sliderBox.addEventListener('mouseenter', stopAuto);
+  sliderBox.addEventListener('mouseleave', startAuto);
+
+  // Touch swipe support for mobile
+  var startX = 0;
+  track.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; stopAuto(); }, { passive: true });
+  track.addEventListener('touchend', function(e) {
+    var diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) goToSlide(diff > 0 ? current + 1 : current - 1);
+    startAuto();
+  }, { passive: true });
+
+  goToSlide(0);
+  startAuto();
+})();
+
+// Animated stats counters
 var statElements = document.querySelectorAll('.stat-number[data-count]');
 var statsCounted = false;
 if ('IntersectionObserver' in window) {
@@ -1161,7 +1414,7 @@ if ('IntersectionObserver' in window) {
         statElements.forEach(function(el) {
           var target = parseInt(el.getAttribute('data-count'), 10);
           var suffix = el.getAttribute('data-suffix') || '';
-          var duration = 1400, startTime = null;
+          var duration = 1200, startTime = null;
           function step(ts) {
             if (!startTime) startTime = ts;
             var p = Math.min((ts - startTime) / duration, 1);
@@ -1173,11 +1426,12 @@ if ('IntersectionObserver' in window) {
         });
       }
     });
-  }, { threshold: 0.35 });
-  var statsSec = document.querySelector('.stats-section');
-  if (statsSec) statsObserver.observe(statsSec);
+  }, { threshold: 0.3 });
+  var meritBox = document.querySelector('.merit-strip');
+  if (meritBox) statsObserver.observe(meritBox);
 }
 
+// WhatsApp Integration
 var WA_NUMBER = '919470260589';
 function openWA(phone, msg) {
   var enc = encodeURIComponent(msg);
@@ -1324,19 +1578,19 @@ onSnapshot(examsRef, (snapshot) => {
     liveTickerLink.href = newestLive.resultLink || DEFAULT_RESULT_URL;
 
     const tickerHTML = `
-      <span>📢 RESULT DECLARED: <strong style="color:#FFF3D1;">${newestLive.examName} (${newestLive.year})</strong> ka Result LIVE ho chuka hai!</span>
-      <span style="color:#FFB703;">✦</span>
+      <span>📢 RESULT DECLARED: <strong style="color:#FEF3DC;">${newestLive.examName} (${newestLive.year})</strong> ka Result LIVE ho chuka hai!</span>
+      <span style="color:#F5B041;">✦</span>
       <span>Direct Result dekhne ke liye is Ticker par click karein</span>
-      <span style="color:#FFB703;">✦</span>
+      <span style="color:#F5B041;">✦</span>
     `;
     liveTickerMsg1.innerHTML = tickerHTML;
     liveTickerMsg2.innerHTML = tickerHTML;
 
     if (homeResultLiveBox) {
       homeResultLiveBox.innerHTML = `
-        <span style="color:#4ADE80;font-weight:800;">● LIVE NOW:</span> 
-        <strong>${newestLive.examName} (${newestLive.year})</strong> — 
-        <a href="${newestLive.resultLink}" target="_blank" style="color:var(--gold);text-decoration:underline;font-weight:700;">Direct Link ↗</a>
+        <span style="color:#4ADE80;font-weight:800;">● LIVE NOW:</span>
+        <strong>${newestLive.examName} (${newestLive.year})</strong> —
+        <a href="${newestLive.resultLink}" target="_blank" style="color:var(--gold);text-decoration:underline;font-weight:800;">Direct Link ↗</a>
       `;
     }
   } else {
@@ -1351,7 +1605,7 @@ onSnapshot(examsRef, (snapshot) => {
   adminExamTableBody.innerHTML = "";
 
   if (exams.length === 0) {
-    adminExamTableBody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-soft);">No exams added yet. Add an exam above!</td></tr>`;
+    adminExamTableBody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--ink-soft);">No exams added yet. Add an exam above!</td></tr>`;
     return;
   }
 
@@ -1360,11 +1614,11 @@ onSnapshot(examsRef, (snapshot) => {
     tr.innerHTML = `
       <td><strong>${exam.year}</strong></td>
       <td>
-        <div style="font-weight:700;color:var(--navy);">${exam.examName}</div>
-        <a href="${exam.resultLink}" target="_blank" style="font-size:11px;color:var(--royal-blue);">Preview Link ↗</a>
+        <div style="font-weight:800;color:var(--forest-dark);">${exam.examName}</div>
+        <a href="${exam.resultLink}" target="_blank" style="font-size:11px;color:var(--sky-ink);">Preview Link ↗</a>
       </td>
       <td>
-        ${exam.isLive ? '<span style="color:#16A34A;font-weight:800;">● LIVE</span>' : '<span style="color:#64748B;font-weight:600;">Disabled</span>'}
+        ${exam.isLive ? '<span style="color:#16A34A;font-weight:800;">● LIVE</span>' : '<span style="color:#64748B;font-weight:700;">Disabled</span>'}
       </td>
       <td style="white-space:nowrap;">
         <button type="button" class="btn-live-toggle ${exam.isLive ? 'btn-stop-live' : 'btn-go-live'}" data-id="${exam.id}" data-live="${exam.isLive}">
